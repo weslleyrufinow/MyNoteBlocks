@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MyNoteBlocks</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; margin-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    code { color: var(--text); background: #0f172a; padding: 2px 6px; border-radius: 4px; }
+    a { color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Privacy Policy — MyNoteBlocks</h1>
+    <p class="meta">Last updated: 2026-12-07 • <a href="index.html">Back to Home</a></p>
+
+    <p>
+      <strong>MyNoteBlocks</strong> is a local-first browser extension designed to let you take contextual notes per website and page.
+      We do not operate any backend servers, analytics, telemetry, or advertising trackers.
+    </p>
+
+    <h2>1. Data Collection &amp; Storage</h2>
+    <ul>
+      <li><strong>Local &amp; Browser Sync:</strong> Notes, scratchpad content, and preferences are stored locally (<code>chrome.storage.local</code>) and optionally synchronized via your browser profile (<code>chrome.storage.sync</code>).</li>
+      <li><strong>Google Drive (Optional):</strong> If you connect your Google account, MyNoteBlocks uses only the <code>https://www.googleapis.com/auth/drive.appdata</code> scope to store and sync a single backup file (<code>mynoteblocks_backup.json</code>) inside your hidden application data folder (<code>appDataFolder</code>). It cannot access any other files in your Drive.</li>
+      <li><strong>GitHub Gist (Optional):</strong> If you configure a personal access token, it is used solely to manage your private backup Gist (<code>webnotes_sync_backup.json</code>).</li>
+    </ul>
+
+    <h2>2. Permissions Used</h2>
+    <ul>
+      <li><code>storage</code>: Persist notes and settings locally and via browser sync.</li>
+      <li><code>tabs</code> / <code>activeTab</code>: Read the active tab URL and title only to match notes to the current site/page.</li>
+      <li><code>contextMenus</code>: Save selected text to the current site's note via the right-click menu.</li>
+      <li><code>sidePanel</code>: Display the notepad in the browser's side panel.</li>
+      <li><code>identity</code>: Authenticate with Google OAuth2 when you explicitly connect Google Drive sync.</li>
+    </ul>
+
+    <h2>3. Data Sharing</h2>
+    <p>
+      We do <strong>not</strong> sell, rent, or share your data with any third party. All requests occur directly between your browser and official Google or GitHub APIs when enabled by you.
+    </p>
+
+    <h2>4. Contact</h2>
+    <p>
+      For questions or support, please open an issue at
+      <a href="https://github.com/weslleyrufinow/MyNoteBlocks/issues">github.com/weslleyrufinow/MyNoteBlocks</a>.
+    </p>
+  </main>
+</body>
+</html>

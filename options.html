@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="optionsPageTitle">Configurações & Nuvem - MyNoteBlocks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="width:100%;min-height:100vh;max-height:100vh;overflow-y:auto;user-select:text;">
+  <div class="options-container">
+    <div class="options-title">
+      <img src="icons/icon48.png" width="32" height="32" alt="MyNoteBlocks Logo">
+      <span data-i18n="optionsHeaderTitle">MyNoteBlocks - Configurações de Nuvem & Backup</span>
+    </div>
+
+    <!-- IDIOMA DA INTERFACE -->
+    <div class="section-box">
+      <div class="section-title">
+        <span data-i18n="langSectionTitle">🌐 Idioma da Interface</span>
+      </div>
+      <p class="section-desc" data-i18n="langSectionDesc">
+        Segue automaticamente o idioma do seu navegador ou escolha um idioma manualmente.
+      </p>
+      <div class="form-group" style="max-width:340px;">
+        <select id="select-language" class="form-input" style="cursor:pointer;">
+          <option value="auto" data-i18n="langAutoOption">Automático (Idioma do navegador)</option>
+          <option value="pt_BR">Português (Brasil)</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+          <option value="zh_CN">简体中文</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CAMADA 1: CHROME SYNC NATIVO -->
+    <div class="section-box">
+      <div class="section-title">
+        <span data-i18n="nativeSyncTitle">☁️ Sincronização Nativa do Navegador (chrome.storage.sync)</span>
+        <span id="native-sync-pill" class="badge-pill badge-success" data-i18n="nativeSyncActivePill">Ativo & Grátis</span>
+      </div>
+      <p class="section-desc" data-i18n="nativeSyncDesc">
+        Suas anotações são sincronizadas automaticamente com os servidores do Google / Edge através do seu perfil do navegador (com fatiamento automático para notas maiores que 8 KB, até o limite total de 100 KB do navegador).
+      </p>
+      <div style="display:flex;gap:15px;flex-wrap:wrap;background:var(--bg-secondary);padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border-color);font-size:12px;">
+        <div><strong data-i18n="statNotesLabel">Notas no Storage:</strong> <span id="stat-count">0</span></div>
+        <div><strong data-i18n="statLocalLabel">Armazenamento Local:</strong> <span id="stat-local">0 KB</span></div>
+        <div><strong data-i18n="statSyncLabel">Armazenamento em Nuvem Sync:</strong> <span id="stat-sync">0 KB / 100 KB</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap;">
+        <button id="btn-force-native-sync" class="btn btn-secondary" data-i18n="btnForceNativeSync">
+          🔄 Sincronizar Navegador Agora
+        </button>
+        <span id="native-sync-feedback" style="font-size:12px;color:var(--text-secondary);"></span>
+      </div>
+    </div>
+
+    <!-- CAMADA 2: GOOGLE DRIVE (OFICIAL, 15 GB GRÁTIS) -->
+    <div class="section-box">
+      <div class="section-title">
+        <span data-i18n="gdriveTitle">📁 Sincronização com Google Drive (15 GB Grátis)</span>
+        <span id="gdrive-status-pill" class="badge-pill badge-warning" data-i18n="gdriveDisconnected">Desconectado</span>
+      </div>
+      <p class="section-desc" data-i18n="gdriveDesc">
+        Conecte diretamente a sua conta pessoal do Google Drive para armazenar cópias de segurança automáticas em formato JSON seguro e privado na pasta oculta do aplicativo (appDataFolder).
+      </p>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button id="btn-connect-gdrive" class="btn btn-primary" data-i18n="btnConnectGdrive">
+          🔑 Conectar com Google Drive
+        </button>
+        <button id="btn-sync-gdrive" class="btn btn-secondary" style="display:none;" data-i18n="btnSyncGdrive">
+          🔄 Sincronizar Agora
+        </button>
+        <button id="btn-disconnect-gdrive" class="btn btn-danger" style="display:none;padding:8px 10px;" data-i18n="btnDisconnect">
+          Desconectar
+        </button>
+        <span id="gdrive-sync-feedback" style="font-size:12px;color:var(--text-secondary);"></span>
+      </div>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+        <input type="checkbox" id="gdrive-auto-sync" style="cursor:pointer;accent-color:var(--accent);">
+        <label for="gdrive-auto-sync" style="font-size:12.5px;cursor:pointer;color:var(--text-primary);" data-i18n="gdriveAutoSyncLabel">
+          Sincronizar no Google Drive automaticamente após cada anotação
+        </label>
+      </div>
+
+      <div id="gdrive-info-container" style="margin-top:10px;display:none;font-size:12px;color:var(--text-secondary);">
+        📁 <span id="gdrive-file-status">Conectado e ativo</span>
+      </div>
+
+      <details id="gdrive-advanced-box" style="margin-top:12px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:10px;">
+        <summary style="cursor:pointer;color:var(--accent);font-weight:500;" data-i18n="gdriveAdvancedSummary">
+          Configuração avançada (Edge / Brave / Modo Desenvolvedor)
+        </summary>
+        <div class="form-group" style="margin-top:10px;">
+          <label class="form-label" for="gdrive-client-id" data-i18n="gdriveClientIdLabel">Google OAuth Client ID (Tipo: Aplicativo da Web):</label>
+          <input type="text" id="gdrive-client-id" class="form-input" placeholder="1234567890-xxxxxxxx.apps.googleusercontent.com">
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;font-size:11.5px;color:var(--text-muted);">
+            <span data-i18n="gdriveRedirectLabel">URI de Redirecionamento:</span>
+            <code id="gdrive-redirect-url" style="background:var(--bg-secondary);padding:2px 6px;border-radius:4px;user-select:all;">...</code>
+            <button id="btn-copy-redirect" type="button" class="btn btn-secondary" style="padding:3px 8px;font-size:11px;" data-i18n="btnCopyRedirect">📋 Copiar URL</button>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- CAMADA 3: GITHUB GIST NUVEM (ILIMITADO E À PROVA DE FALHAS) -->
+    <div class="section-box">
+      <div class="section-title">
+        <span data-i18n="gistTitle">🛡️ Backup em Nuvem Própria (GitHub Gist - 100% Grátis & Ilimitado)</span>
+        <span id="gist-status-pill" class="badge-pill badge-warning" data-i18n="gistOptionalPill">Opcional</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="gist-token" data-i18n="gistTokenLabel">Personal Access Token do GitHub (Permissão: gist):</label>
+        <input type="password" id="gist-token" class="form-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">
+          <a href="https://github.com/settings/tokens" target="_blank" style="color:var(--accent);">github.com/settings/tokens</a> → "Generate new token (classic)" → <strong>gist</strong>
+        </div>
+      </div>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+        <input type="checkbox" id="gist-auto-sync" style="cursor:pointer;accent-color:var(--accent);">
+        <label for="gist-auto-sync" style="font-size:12.5px;cursor:pointer;color:var(--text-primary);" data-i18n="gistAutoSyncLabel">
+          Sincronizar na nuvem do GitHub automaticamente após cada anotação
+        </label>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:14px;align-items:center;">
+        <button id="btn-save-gist" class="btn btn-primary" data-i18n="btnSaveGist">
+          💾 Salvar Token & Sincronizar Agora
+        </button>
+        <span id="gist-sync-feedback" style="font-size:12px;color:var(--text-secondary);"></span>
+      </div>
+
+      <div id="gist-link-container" style="margin-top:10px;display:none;font-size:12px;">
+        🔗 <a id="gist-url" href="#" target="_blank" style="color:var(--accent);">Gist</a>
+      </div>
+    </div>
+
+    <!-- CAMADA 4: BACKUPS MANUAIS & EXPORTAÇÃO -->
+    <div class="section-box">
+      <div class="section-title">
+        <span data-i18n="exportSectionTitle">📦 Exportação e Importação de Arquivos</span>
+      </div>
+      <p class="section-desc" data-i18n="exportSectionDesc">
+        Exporte suas anotações para formatos abertos para ler no Obsidian, Notion ou guardar em backup offline.
+      </p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btn-export-json" class="btn btn-secondary" data-i18n="btnExportJson">
+          ⬇️ Exportar Backup Completo (.JSON)
+        </button>
+        <button id="btn-export-md" class="btn btn-secondary" data-i18n="btnExportMd">
+          📄 Exportar Todas em Markdown (.MD)
+        </button>
+      </div>
+
+      <div style="margin-top:15px;padding-top:15px;border-top:1px solid var(--border-color);">
+        <label class="form-label" data-i18n="importLabel">Restaurar de um Arquivo de Backup:</label>
+        <input type="file" id="input-import-file" accept=".json" style="display:none;">
+        <button id="btn-trigger-import" class="btn btn-secondary" data-i18n="btnImportJson">
+          ⬆️ Selecionar Arquivo JSON para Restaurar
+        </button>
+        <span id="import-feedback" style="font-size:12px;margin-left:10px;color:var(--text-secondary);"></span>
+      </div>
+    </div>
+
+    <!-- ZONA DE PERIGO -->
+    <div class="section-box" style="border-color:rgba(239, 68, 68, 0.4);">
+      <div class="section-title" style="color:var(--danger);">
+        <span data-i18n="dangerTitle">⚠️ Zona de Perigo</span>
+      </div>
+      <p class="section-desc" data-i18n="dangerDesc">
+        Ações irreversíveis de exclusão de dados neste dispositivo.
+      </p>
+      <button id="btn-wipe-all" class="btn btn-danger" data-i18n="btnWipeAll">
+        🗑️ Apagar Todas as Anotações Deste Navegador
+      </button>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="i18n.js"></script>
+  <script src="sync-service.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+{
+  "extName": {
+    "message": "MyNoteBlocks - Website-Notizblock"
+  },
+  "extDescription": {
+    "message": "Kontextbezogener Notizblock pro Website und Seite mit kostenloser, dauerhafter Cloud-Synchronisierung."
+  },
+  "actionTitle": {
+    "message": "MyNoteBlocks (Zum Öffnen klicken)"
+  },
+  "commandOpenSidePanel": {
+    "message": "MyNoteBlocks-Seitenleiste öffnen"
+  },
+  "contextSaveSelection": {
+    "message": "📝 Auswahl in MyNoteBlocks speichern"
+  },
+  "contextSavedFrom": {
+    "message": "Gespeichert von"
+  },
+  "contextNotesOf": {
+    "message": "Notizen für $1"
+  },
+  "loading": {
+    "message": "Laden..."
+  },
+  "sidePanelTitle": {
+    "message": "Seitenleiste"
+  },
+  "sidePanelPageTitle": {
+    "message": "MyNoteBlocks - Seitenleiste"
+  },
+  "syncOk": {
+    "message": "Cloud OK"
+  },
+  "syncSaving": {
+    "message": "Speichern..."
+  },
+  "syncLocalFull": {
+    "message": "Lokal (Sync voll)"
+  },
+  "syncSavedLocal": {
+    "message": "Lokal gespeichert"
+  },
+  "syncError": {
+    "message": "Speicherfehler"
+  },
+  "btnFloatTitle": {
+    "message": "In schwebendes Fenster abdocken (Immer im Vordergrund)"
+  },
+  "btnSidePanelTitle": {
+    "message": "An Browser-Seitenleiste anheften"
+  },
+  "btnRefreshTitle": {
+    "message": "Für aktuellen aktiven Tab aktualisieren"
+  },
+  "btnThemeTitle": {
+    "message": "Hell/Dunkel-Design umschalten"
+  },
+  "btnOptionsTitle": {
+    "message": "Synchronisierungs- & Backup-Einstellungen"
+  },
+  "tabDomain": {
+    "message": "Diese Domain"
+  },
+  "tabPage": {
+    "message": "Diese Seite"
+  },
+  "tabScratchpad": {
+    "message": "Notizzettel"
+  },
+  "tabLibrary": {
+    "message": "Alle Notizen"
+  },
+  "toolBoldTitle": {
+    "message": "Fett (**Text**)"
+  },
+  "toolItalicTitle": {
+    "message": "Kursiv (*Text*)"
+  },
+  "toolHeadingTitle": {
+    "message": "Überschrift (## Titel)"
+  },
+  "toolListTitle": {
+    "message": "Aufzählungsliste (- Punkt)"
+  },
+  "toolTaskTitle": {
+    "message": "Checkliste / Aufgabe ([ ] Aufgabe)"
+  },
+  "toolCodeTitle": {
+    "message": "Code (`Code`)"
+  },
+  "toolLinkTitle": {
+    "message": "Link einfügen ([Text](URL))"
+  },
+  "toolCopyTitle": {
+    "message": "Ganze Notiz kopieren"
+  },
+  "toolClearScratchpadTitle": {
+    "message": "Notizzettel leeren"
+  },
+  "paperSelectTitle": {
+    "message": "Papier- / Notizbuchstil"
+  },
+  "paperStandard": {
+    "message": "📄 Standardblock"
+  },
+  "paperVintage": {
+    "message": "📜 Vintage-Pergament"
+  },
+  "paperLined": {
+    "message": "📝 Liniertes Heft"
+  },
+  "paperSticky": {
+    "message": "📌 Gelbe Haftnotiz"
+  },
+  "btnPreview": {
+    "message": "👁️ Vorschau"
+  },
+  "btnPreviewTitle": {
+    "message": "Formatiertes Markdown anzeigen"
+  },
+  "btnEdit": {
+    "message": "✏️ Bearbeiten"
+  },
+  "placeholderDomain": {
+    "message": "Notizen für diese gesamte Website eingeben (z. B. Tipps, Links, Aufgaben, Zugangsdaten)..."
+  },
+  "placeholderPage": {
+    "message": "Notizen exklusiv für diese genaue URL (Artikel, Ticket, Dokumentation, Issue)..."
+  },
+  "placeholderScratchpad": {
+    "message": "Schneller Notizzettel für allgemeine Notizen, To-dos und Entwürfe unabhängig von Websites..."
+  },
+  "placeholderLibrarySearch": {
+    "message": "🔍 In allen Notizen und Websites suchen..."
+  },
+  "filterAll": {
+    "message": "Alle"
+  },
+  "filterDomains": {
+    "message": "Domains"
+  },
+  "filterPages": {
+    "message": "Seiten"
+  },
+  "emptyLibraryTitle": {
+    "message": "Keine Notizen gefunden."
+  },
+  "emptyLibraryHint": {
+    "message": "Besuchen Sie eine Website und schreiben Sie Notizen, um sie hier zu sehen."
+  },
+  "badgeDomain": {
+    "message": "Domain"
+  },
+  "badgePage": {
+    "message": "Seite"
+  },
+  "untitledNote": {
+    "message": "Ohne Titel"
+  },
+  "btnOpenNote": {
+    "message": "Öffnen"
+  },
+  "btnDeleteNoteTitle": {
+    "message": "Notiz löschen"
+  },
+  "confirmDeleteNote": {
+    "message": "Möchten Sie diese Notiz wirklich löschen?"
+  },
+  "confirmClearScratchpad": {
+    "message": "Möchten Sie den Notizzettel wirklich leeren?"
+  },
+  "toastNoteDeleted": {
+    "message": "Notiz gelöscht!"
+  },
+  "toastScratchpadCleared": {
+    "message": "Notizzettel geleert!"
+  },
+  "toastCopied": {
+    "message": "📋 In Zwischenablage kopiert!"
+  },
+  "toastThemeLight": {
+    "message": "Helles Design aktiviert"
+  },
+  "toastThemeDark": {
+    "message": "Dunkles Design aktiviert"
+  },
+  "toastStyleChanged": {
+    "message": "Stil: $1"
+  },
+  "toastFloatOpened": {
+    "message": "🪟 Schwebendes Fenster aktiviert (Immer im Vordergrund)!"
+  },
+  "toastTabUpdated": {
+    "message": "Tab aktualisiert!"
+  },
+  "toastSidePanelShortcut": {
+    "message": "Drücken Sie Strg+Umschalt+Y für die Seitenleiste"
+  },
+  "toastBackupExported": {
+    "message": "💾 JSON-Backup exportiert!"
+  },
+  "footerNotesSingular": {
+    "message": "$1 gespeicherte Notiz"
+  },
+  "footerNotesPlural": {
+    "message": "$1 gespeicherte Notizen"
+  },
+  "footerSyncActive": {
+    "message": "Cloud-Sync Aktiv"
+  },
+  "footerExport": {
+    "message": "Exportieren"
+  },
+  "footerOptions": {
+    "message": "Einstellungen"
+  },
+  "floatWindowTitle": {
+    "message": "MyNoteBlocks - Schwebendes Fenster"
+  },
+  "optionsPageTitle": {
+    "message": "Einstellungen & Cloud - MyNoteBlocks"
+  },
+  "optionsHeaderTitle": {
+    "message": "MyNoteBlocks - Cloud- & Backup-Einstellungen"
+  },
+  "langSectionTitle": {
+    "message": "🌐 Sprache der Benutzeroberfläche"
+  },
+  "langSectionDesc": {
+    "message": "Folgt automatisch der Browsersprache oder wählen Sie manuell eine Sprache."
+  },
+  "langAutoOption": {
+    "message": "Automatisch (Browsersprache)"
+  },
+  "toastLanguageUpdated": {
+    "message": "🌐 Sprache aktualisiert!"
+  },
+  "nativeSyncTitle": {
+    "message": "☁️ Native Browser-Synchronisierung (chrome.storage.sync)"
+  },
+  "nativeSyncActivePill": {
+    "message": "Aktiv & Kostenlos"
+  },
+  "nativeSyncQuotaPill": {
+    "message": "Kontingent voll (100 KB)"
+  },
+  "nativeSyncWarnPill": {
+    "message": "Achtung"
+  },
+  "nativeSyncDesc": {
+    "message": "Ihre Notizen werden automatisch mit Ihrem Browserprofil synchronisiert (mit automatischer Aufteilung über 8 KB bis zum 100-KB-Limit)."
+  },
+  "statNotesLabel": {
+    "message": "Notizen im Speicher:"
+  },
+  "statLocalLabel": {
+    "message": "Lokaler Speicher:"
+  },
+  "statSyncLabel": {
+    "message": "Browser-Sync-Cloud:"
+  },
+  "btnForceNativeSync": {
+    "message": "🔄 Browser jetzt synchronisieren"
+  },
+  "gdriveTitle": {
+    "message": "📁 Google Drive-Synchronisierung (15 GB Frei)"
+  },
+  "gdriveConnected": {
+    "message": "Verbunden"
+  },
+  "gdriveDisconnected": {
+    "message": "Getrennt"
+  },
+  "gdrivePending": {
+    "message": "Sitzung ausstehend"
+  },
+  "gdriveDesc": {
+    "message": "Verbinden Sie Ihr persönliches Google Drive, um automatische, private JSON-Backups im versteckten App-Ordner (appDataFolder) zu speichern."
+  },
+  "gdriveAdvancedSummary": {
+    "message": "Erweiterte Konfiguration (Edge / Brave / Entwicklermodus)"
+  },
+  "gdriveClientIdLabel": {
+    "message": "Google OAuth Client ID (Webanwendung):"
+  },
+  "gdriveRedirectLabel": {
+    "message": "Weiterleitungs-URI:"
+  },
+  "btnCopyRedirect": {
+    "message": "📋 URL kopieren"
+  },
+  "btnConnectGdrive": {
+    "message": "🔑 Mit Google Drive verbinden"
+  },
+  "btnSyncGdrive": {
+    "message": "🔄 Jetzt synchronisieren"
+  },
+  "btnDisconnect": {
+    "message": "Trennen"
+  },
+  "gdriveAutoSyncLabel": {
+    "message": "Nach jeder Notiz automatisch mit Google Drive synchronisieren"
+  },
+  "gistTitle": {
+    "message": "🛡️ Eigenes Cloud-Backup (GitHub Gist - 100% Kostenlos & Unbegrenzt)"
+  },
+  "gistOptionalPill": {
+    "message": "Optional"
+  },
+  "gistConfiguredPill": {
+    "message": "Konfiguriert"
+  },
+  "gistSyncedPill": {
+    "message": "Synchronisiert"
+  },
+  "gistTokenLabel": {
+    "message": "GitHub Personal Access Token (Berechtigung: gist):"
+  },
+  "gistAutoSyncLabel": {
+    "message": "Nach jeder Notiz automatisch mit GitHub synchronisieren"
+  },
+  "btnSaveGist": {
+    "message": "💾 Token speichern & Synchronisieren"
+  },
+  "exportSectionTitle": {
+    "message": "📦 Datei-Export & -Import"
+  },
+  "exportSectionDesc": {
+    "message": "Exportieren Sie Ihre Notizen in offene Formate für Obsidian, Notion oder lokale Backups."
+  },
+  "btnExportJson": {
+    "message": "⬇️ Vollständiges Backup exportieren (.JSON)"
+  },
+  "btnExportMd": {
+    "message": "📄 Alle als Markdown exportieren (.MD)"
+  },
+  "importLabel": {
+    "message": "Aus einer Backup-Datei wiederherstellen:"
+  },
+  "btnImportJson": {
+    "message": "⬆️ JSON-Datei zum Wiederherstellen wählen"
+  },
+  "dangerTitle": {
+    "message": "⚠️ Gefahrenzone"
+  },
+  "dangerDesc": {
+    "message": "Unwiderrufliche Löschaktionen auf diesem Gerät."
+  },
+  "btnWipeAll": {
+    "message": "🗑️ Alle Notizen in diesem Browser löschen"
+  }
+}

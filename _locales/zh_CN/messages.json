@@ -1,0 +1,353 @@
+{
+  "extName": {
+    "message": "MyNoteBlocks - 网站便签记事本"
+  },
+  "extDescription": {
+    "message": "按网站和页面记录的上下文记事本，支持免费持久化云端自动同步（浏览器同步、Google 云端硬盘和 GitHub Gist）。"
+  },
+  "actionTitle": {
+    "message": "MyNoteBlocks（点击打开）"
+  },
+  "commandOpenSidePanel": {
+    "message": "打开 MyNoteBlocks 侧边栏"
+  },
+  "contextSaveSelection": {
+    "message": "📝 将选中内容保存到 MyNoteBlocks"
+  },
+  "contextSavedFrom": {
+    "message": "保存自"
+  },
+  "contextNotesOf": {
+    "message": "$1 的笔记"
+  },
+  "loading": {
+    "message": "加载中..."
+  },
+  "sidePanelTitle": {
+    "message": "侧边栏"
+  },
+  "sidePanelPageTitle": {
+    "message": "MyNoteBlocks - 侧边栏"
+  },
+  "syncOk": {
+    "message": "云端已同步"
+  },
+  "syncSaving": {
+    "message": "保存中..."
+  },
+  "syncLocalFull": {
+    "message": "仅本地 (同步已满)"
+  },
+  "syncSavedLocal": {
+    "message": "已本地保存"
+  },
+  "syncError": {
+    "message": "保存失败"
+  },
+  "btnFloatTitle": {
+    "message": "弹出为悬浮窗口（始终置顶）"
+  },
+  "btnSidePanelTitle": {
+    "message": "固定到浏览器侧边栏"
+  },
+  "btnRefreshTitle": {
+    "message": "刷新为当前活动标签页的网站"
+  },
+  "btnThemeTitle": {
+    "message": "切换浅色/深色主题"
+  },
+  "btnOptionsTitle": {
+    "message": "同步与备份设置"
+  },
+  "tabDomain": {
+    "message": "当前域名"
+  },
+  "tabPage": {
+    "message": "当前页面"
+  },
+  "tabScratchpad": {
+    "message": "随手记"
+  },
+  "tabLibrary": {
+    "message": "全部笔记"
+  },
+  "toolBoldTitle": {
+    "message": "粗体 (**文本**)"
+  },
+  "toolItalicTitle": {
+    "message": "斜体 (*文本*)"
+  },
+  "toolHeadingTitle": {
+    "message": "标题 (## 标题)"
+  },
+  "toolListTitle": {
+    "message": "无序列表 (- 项目)"
+  },
+  "toolTaskTitle": {
+    "message": "待办清单 ([ ] 任务)"
+  },
+  "toolCodeTitle": {
+    "message": "代码 (`code`)"
+  },
+  "toolLinkTitle": {
+    "message": "插入链接 ([文本](url))"
+  },
+  "toolCopyTitle": {
+    "message": "复制整条笔记"
+  },
+  "toolClearScratchpadTitle": {
+    "message": "清空随手记"
+  },
+  "paperSelectTitle": {
+    "message": "纸张 / 笔记本样式"
+  },
+  "paperStandard": {
+    "message": "📄 标准便签"
+  },
+  "paperVintage": {
+    "message": "📜 复古羊皮纸"
+  },
+  "paperLined": {
+    "message": "📝 横线笔记本"
+  },
+  "paperSticky": {
+    "message": "📌 黄色便利贴"
+  },
+  "btnPreview": {
+    "message": "👁️ 预览"
+  },
+  "btnPreviewTitle": {
+    "message": "预览 Markdown 排版"
+  },
+  "btnEdit": {
+    "message": "✏️ 编辑"
+  },
+  "placeholderDomain": {
+    "message": "在此输入针对整个网站的笔记（例如提示、链接、待办事项等）..."
+  },
+  "placeholderPage": {
+    "message": "仅针对此精确网址的笔记（文章、工单、文档、问题等）..."
+  },
+  "placeholderScratchpad": {
+    "message": "用于记录通用笔记、快速待办和草稿的随手记（不绑定网站）..."
+  },
+  "placeholderLibrarySearch": {
+    "message": "🔍 搜索所有笔记和网站..."
+  },
+  "filterAll": {
+    "message": "全部"
+  },
+  "filterDomains": {
+    "message": "域名"
+  },
+  "filterPages": {
+    "message": "页面"
+  },
+  "emptyLibraryTitle": {
+    "message": "未找到任何笔记。"
+  },
+  "emptyLibraryHint": {
+    "message": "浏览任意网站并输入笔记即可在此处查看。"
+  },
+  "badgeDomain": {
+    "message": "域名"
+  },
+  "badgePage": {
+    "message": "页面"
+  },
+  "untitledNote": {
+    "message": "无标题"
+  },
+  "btnOpenNote": {
+    "message": "打开"
+  },
+  "btnDeleteNoteTitle": {
+    "message": "删除笔记"
+  },
+  "confirmDeleteNote": {
+    "message": "确定要删除这条笔记吗？"
+  },
+  "confirmClearScratchpad": {
+    "message": "确定要清空随手记吗？"
+  },
+  "toastNoteDeleted": {
+    "message": "笔记已删除！"
+  },
+  "toastScratchpadCleared": {
+    "message": "随手记已清空！"
+  },
+  "toastCopied": {
+    "message": "📋 已复制到剪贴板！"
+  },
+  "toastThemeLight": {
+    "message": "已启用浅色主题"
+  },
+  "toastThemeDark": {
+    "message": "已启用深色主题"
+  },
+  "toastStyleChanged": {
+    "message": "样式：$1"
+  },
+  "toastFloatOpened": {
+    "message": "🪟 悬浮窗口已开启（始终置顶）！"
+  },
+  "toastTabUpdated": {
+    "message": "标签页已更新！"
+  },
+  "toastSidePanelShortcut": {
+    "message": "按 Ctrl+Shift+Y 打开侧边栏"
+  },
+  "toastBackupExported": {
+    "message": "💾 JSON 备份已导出！"
+  },
+  "footerNotesSingular": {
+    "message": "$1 条已保存笔记"
+  },
+  "footerNotesPlural": {
+    "message": "$1 条已保存笔记"
+  },
+  "footerSyncActive": {
+    "message": "云同步已开启"
+  },
+  "footerExport": {
+    "message": "导出"
+  },
+  "footerOptions": {
+    "message": "设置"
+  },
+  "floatWindowTitle": {
+    "message": "MyNoteBlocks - 悬浮窗口"
+  },
+  "optionsPageTitle": {
+    "message": "设置与云端 - MyNoteBlocks"
+  },
+  "optionsHeaderTitle": {
+    "message": "MyNoteBlocks - 云同步与备份设置"
+  },
+  "langSectionTitle": {
+    "message": "🌐 界面语言"
+  },
+  "langSectionDesc": {
+    "message": "自动跟随您的浏览器语言，或手动选择首选语言。"
+  },
+  "langAutoOption": {
+    "message": "自动（跟随浏览器语言）"
+  },
+  "toastLanguageUpdated": {
+    "message": "🌐 语言已更新！"
+  },
+  "nativeSyncTitle": {
+    "message": "☁️ 浏览器原生同步 (chrome.storage.sync)"
+  },
+  "nativeSyncActivePill": {
+    "message": "已启用・免费"
+  },
+  "nativeSyncQuotaPill": {
+    "message": "配额已满 (100 KB)"
+  },
+  "nativeSyncWarnPill": {
+    "message": "注意"
+  },
+  "nativeSyncDesc": {
+    "message": "您的笔记会自动随浏览器账号同步（超过 8 KB 的笔记会自动分片，总容量上限为浏览器规定的 100 KB）。"
+  },
+  "statNotesLabel": {
+    "message": "存储笔记数："
+  },
+  "statLocalLabel": {
+    "message": "本地存储："
+  },
+  "statSyncLabel": {
+    "message": "浏览器云同步："
+  },
+  "btnForceNativeSync": {
+    "message": "🔄 立即同步浏览器"
+  },
+  "gdriveTitle": {
+    "message": "📁 Google 云端硬盘同步（15 GB 免费）"
+  },
+  "gdriveConnected": {
+    "message": "已连接"
+  },
+  "gdriveDisconnected": {
+    "message": "未连接"
+  },
+  "gdrivePending": {
+    "message": "会话待刷新"
+  },
+  "gdriveDesc": {
+    "message": "直接连接您的个人 Google 云端硬盘，在隐藏的专属应用数据文件夹（appDataFolder）中自动保存私密 JSON 备份。"
+  },
+  "gdriveAdvancedSummary": {
+    "message": "高级配置（Edge / Brave / 开发者模式）"
+  },
+  "gdriveClientIdLabel": {
+    "message": "Google OAuth 客户端 ID（Web 应用）："
+  },
+  "gdriveRedirectLabel": {
+    "message": "重定向 URI："
+  },
+  "btnCopyRedirect": {
+    "message": "📋 复制网址"
+  },
+  "btnConnectGdrive": {
+    "message": "🔑 连接 Google 云端硬盘"
+  },
+  "btnSyncGdrive": {
+    "message": "🔄 立即同步"
+  },
+  "btnDisconnect": {
+    "message": "断开连接"
+  },
+  "gdriveAutoSyncLabel": {
+    "message": "每次编辑笔记后自动同步到 Google 云端硬盘"
+  },
+  "gistTitle": {
+    "message": "🛡️ 私有云备份（GitHub Gist - 100% 免费且不限容量）"
+  },
+  "gistOptionalPill": {
+    "message": "可选"
+  },
+  "gistConfiguredPill": {
+    "message": "已配置"
+  },
+  "gistSyncedPill": {
+    "message": "已同步"
+  },
+  "gistTokenLabel": {
+    "message": "GitHub 个人访问令牌（权限：gist）："
+  },
+  "gistAutoSyncLabel": {
+    "message": "每次编辑笔记后自动同步到 GitHub 云端"
+  },
+  "btnSaveGist": {
+    "message": "💾 保存令牌并立即同步"
+  },
+  "exportSectionTitle": {
+    "message": "📦 文件导出与导入"
+  },
+  "exportSectionDesc": {
+    "message": "将笔记导出为开放格式，可用于 Obsidian、Notion 或本地离线备份。"
+  },
+  "btnExportJson": {
+    "message": "⬇️ 导出完整备份 (.JSON)"
+  },
+  "btnExportMd": {
+    "message": "📄 全部导出为 Markdown (.MD)"
+  },
+  "importLabel": {
+    "message": "从备份文件恢复："
+  },
+  "btnImportJson": {
+    "message": "⬆️ 选择 JSON 文件恢复"
+  },
+  "dangerTitle": {
+    "message": "⚠️ 危险区域"
+  },
+  "dangerDesc": {
+    "message": "此设备上的不可逆数据删除操作。"
+  },
+  "btnWipeAll": {
+    "message": "🗑️ 删除此浏览器中的所有笔记"
+  }
+}

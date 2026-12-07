@@ -1,0 +1,353 @@
+{
+  "extName": {
+    "message": "MyNoteBlocks - Blocco Note per Sito"
+  },
+  "extDescription": {
+    "message": "Blocco note contestuale per sito e pagina con sincronizzazione cloud automatica gratuita e persistente."
+  },
+  "actionTitle": {
+    "message": "MyNoteBlocks (Fai clic per aprire)"
+  },
+  "commandOpenSidePanel": {
+    "message": "Apri il pannello laterale di MyNoteBlocks"
+  },
+  "contextSaveSelection": {
+    "message": "📝 Salva selezione in MyNoteBlocks"
+  },
+  "contextSavedFrom": {
+    "message": "Salvato da"
+  },
+  "contextNotesOf": {
+    "message": "Note per $1"
+  },
+  "loading": {
+    "message": "Caricamento..."
+  },
+  "sidePanelTitle": {
+    "message": "Pannello Laterale"
+  },
+  "sidePanelPageTitle": {
+    "message": "MyNoteBlocks - Pannello Laterale"
+  },
+  "syncOk": {
+    "message": "Cloud OK"
+  },
+  "syncSaving": {
+    "message": "Salvataggio..."
+  },
+  "syncLocalFull": {
+    "message": "Locale (Sync pieno)"
+  },
+  "syncSavedLocal": {
+    "message": "Salvato in Locale"
+  },
+  "syncError": {
+    "message": "Errore salvataggio"
+  },
+  "btnFloatTitle": {
+    "message": "Stacca in Finestra Flottante (Sempre in primo piano)"
+  },
+  "btnSidePanelTitle": {
+    "message": "Fissa nel Pannello Laterale del browser"
+  },
+  "btnRefreshTitle": {
+    "message": "Aggiorna per la scheda attiva corrente"
+  },
+  "btnThemeTitle": {
+    "message": "Cambia Tema Chiaro/Scuro"
+  },
+  "btnOptionsTitle": {
+    "message": "Impostazioni di Sincronizzazione e Backup"
+  },
+  "tabDomain": {
+    "message": "Questo Dominio"
+  },
+  "tabPage": {
+    "message": "Questa Pagina"
+  },
+  "tabScratchpad": {
+    "message": "Bozza"
+  },
+  "tabLibrary": {
+    "message": "Tutte le Note"
+  },
+  "toolBoldTitle": {
+    "message": "Grassetto (**testo**)"
+  },
+  "toolItalicTitle": {
+    "message": "Corsivo (*testo*)"
+  },
+  "toolHeadingTitle": {
+    "message": "Titolo (## Titolo)"
+  },
+  "toolListTitle": {
+    "message": "Elenco puntato (- elemento)"
+  },
+  "toolTaskTitle": {
+    "message": "Checklist / Attività ([ ] attività)"
+  },
+  "toolCodeTitle": {
+    "message": "Codice (`codice`)"
+  },
+  "toolLinkTitle": {
+    "message": "Inserisci link ([testo](url))"
+  },
+  "toolCopyTitle": {
+    "message": "Copia intera nota"
+  },
+  "toolClearScratchpadTitle": {
+    "message": "Svuota bozza"
+  },
+  "paperSelectTitle": {
+    "message": "Stile Foglio / Quaderno"
+  },
+  "paperStandard": {
+    "message": "📄 Blocco Standard"
+  },
+  "paperVintage": {
+    "message": "📜 Quaderno Antico"
+  },
+  "paperLined": {
+    "message": "📝 Quaderno a Righe"
+  },
+  "paperSticky": {
+    "message": "📌 Post-it Giallo"
+  },
+  "btnPreview": {
+    "message": "👁️ Anteprima"
+  },
+  "btnPreviewTitle": {
+    "message": "Anteprima Markdown formattato"
+  },
+  "btnEdit": {
+    "message": "✏️ Modifica"
+  },
+  "placeholderDomain": {
+    "message": "Scrivi qui le tue note per questo intero sito (es: consigli, link, attività, credenziali)..."
+  },
+  "placeholderPage": {
+    "message": "Note esclusive per questo URL esatto (articolo, ticket, documentazione, issue)..."
+  },
+  "placeholderScratchpad": {
+    "message": "Blocco rapido per appunti generali, cose da fare e bozze non legate a nessun sito..."
+  },
+  "placeholderLibrarySearch": {
+    "message": "🔍 Cerca in tutte le note e i siti..."
+  },
+  "filterAll": {
+    "message": "Tutte"
+  },
+  "filterDomains": {
+    "message": "Domini"
+  },
+  "filterPages": {
+    "message": "Pagine"
+  },
+  "emptyLibraryTitle": {
+    "message": "Nessuna nota trovata."
+  },
+  "emptyLibraryHint": {
+    "message": "Visita qualsiasi sito e scrivi le tue note per vederle qui."
+  },
+  "badgeDomain": {
+    "message": "Dominio"
+  },
+  "badgePage": {
+    "message": "Pagina"
+  },
+  "untitledNote": {
+    "message": "Senza titolo"
+  },
+  "btnOpenNote": {
+    "message": "Apri"
+  },
+  "btnDeleteNoteTitle": {
+    "message": "Elimina nota"
+  },
+  "confirmDeleteNote": {
+    "message": "Vuoi davvero eliminare questa nota?"
+  },
+  "confirmClearScratchpad": {
+    "message": "Sei sicuro di voler svuotare la bozza?"
+  },
+  "toastNoteDeleted": {
+    "message": "Nota eliminata!"
+  },
+  "toastScratchpadCleared": {
+    "message": "Bozza svuotata!"
+  },
+  "toastCopied": {
+    "message": "📋 Copiato negli appunti!"
+  },
+  "toastThemeLight": {
+    "message": "Tema Chiaro attivato"
+  },
+  "toastThemeDark": {
+    "message": "Tema Scuro attivato"
+  },
+  "toastStyleChanged": {
+    "message": "Stile: $1"
+  },
+  "toastFloatOpened": {
+    "message": "🪟 Finestra flottante attivata (Sempre in primo piano)!"
+  },
+  "toastTabUpdated": {
+    "message": "Scheda aggiornata!"
+  },
+  "toastSidePanelShortcut": {
+    "message": "Usa Ctrl+Shift+Y per aprire il Pannello Laterale"
+  },
+  "toastBackupExported": {
+    "message": "💾 Backup JSON esportato!"
+  },
+  "footerNotesSingular": {
+    "message": "$1 nota salvata"
+  },
+  "footerNotesPlural": {
+    "message": "$1 note salvate"
+  },
+  "footerSyncActive": {
+    "message": "Sync Cloud Attivo"
+  },
+  "footerExport": {
+    "message": "Esporta"
+  },
+  "footerOptions": {
+    "message": "Impostazioni"
+  },
+  "floatWindowTitle": {
+    "message": "MyNoteBlocks - Finestra Flottante"
+  },
+  "optionsPageTitle": {
+    "message": "Impostazioni & Cloud - MyNoteBlocks"
+  },
+  "optionsHeaderTitle": {
+    "message": "MyNoteBlocks - Impostazioni Cloud & Backup"
+  },
+  "langSectionTitle": {
+    "message": "🌐 Lingua dell'Interfaccia"
+  },
+  "langSectionDesc": {
+    "message": "Segue automaticamente la lingua del browser o scegli una lingua manualmente."
+  },
+  "langAutoOption": {
+    "message": "Automatico (Lingua del browser)"
+  },
+  "toastLanguageUpdated": {
+    "message": "🌐 Lingua aggiornata!"
+  },
+  "nativeSyncTitle": {
+    "message": "☁️ Sincronizzazione Nativa del Browser (chrome.storage.sync)"
+  },
+  "nativeSyncActivePill": {
+    "message": "Attivo & Gratis"
+  },
+  "nativeSyncQuotaPill": {
+    "message": "Quota Piena (100 KB)"
+  },
+  "nativeSyncWarnPill": {
+    "message": "Attenzione"
+  },
+  "nativeSyncDesc": {
+    "message": "Le tue note si sincronizzano automaticamente con il profilo del browser (con suddivisione automatica oltre 8 KB fino al limite di 100 KB)."
+  },
+  "statNotesLabel": {
+    "message": "Note salvate:"
+  },
+  "statLocalLabel": {
+    "message": "Memoria Locale:"
+  },
+  "statSyncLabel": {
+    "message": "Cloud Sync Browser:"
+  },
+  "btnForceNativeSync": {
+    "message": "🔄 Sincronizza Browser Ora"
+  },
+  "gdriveTitle": {
+    "message": "📁 Sincronizzazione Google Drive (15 GB Gratis)"
+  },
+  "gdriveConnected": {
+    "message": "Connesso"
+  },
+  "gdriveDisconnected": {
+    "message": "Disconnesso"
+  },
+  "gdrivePending": {
+    "message": "Sessione in Sospeso"
+  },
+  "gdriveDesc": {
+    "message": "Collega il tuo Google Drive personale per salvare backup JSON automatici e privati nella cartella nascosta dell’app (appDataFolder)."
+  },
+  "gdriveAdvancedSummary": {
+    "message": "Configurazione avanzata (Edge / Brave / Modalità Sviluppatore)"
+  },
+  "gdriveClientIdLabel": {
+    "message": "Google OAuth Client ID (Applicazione Web):"
+  },
+  "gdriveRedirectLabel": {
+    "message": "URI di Reindirizzamento:"
+  },
+  "btnCopyRedirect": {
+    "message": "📋 Copia URL"
+  },
+  "btnConnectGdrive": {
+    "message": "🔑 Connetti con Google Drive"
+  },
+  "btnSyncGdrive": {
+    "message": "🔄 Sincronizza Ora"
+  },
+  "btnDisconnect": {
+    "message": "Disconnetti"
+  },
+  "gdriveAutoSyncLabel": {
+    "message": "Sincronizza automaticamente su Google Drive dopo ogni nota"
+  },
+  "gistTitle": {
+    "message": "🛡️ Backup Cloud Personale (GitHub Gist - 100% Gratis & Illimitato)"
+  },
+  "gistOptionalPill": {
+    "message": "Opzionale"
+  },
+  "gistConfiguredPill": {
+    "message": "Configurato"
+  },
+  "gistSyncedPill": {
+    "message": "Sincronizzato"
+  },
+  "gistTokenLabel": {
+    "message": "Token di Accesso Personale GitHub (Permesso: gist):"
+  },
+  "gistAutoSyncLabel": {
+    "message": "Sincronizza automaticamente su GitHub dopo ogni nota"
+  },
+  "btnSaveGist": {
+    "message": "💾 Salva Token & Sincronizza"
+  },
+  "exportSectionTitle": {
+    "message": "📦 Esportazione e Importazione File"
+  },
+  "exportSectionDesc": {
+    "message": "Esporta le tue note in formati aperti per Obsidian, Notion o backup locale."
+  },
+  "btnExportJson": {
+    "message": "⬇️ Esporta Backup Completo (.JSON)"
+  },
+  "btnExportMd": {
+    "message": "📄 Esporta Tutto in Markdown (.MD)"
+  },
+  "importLabel": {
+    "message": "Ripristina da un File di Backup:"
+  },
+  "btnImportJson": {
+    "message": "⬆️ Seleziona File JSON da Ripristinare"
+  },
+  "dangerTitle": {
+    "message": "⚠️ Zona Pericolosa"
+  },
+  "dangerDesc": {
+    "message": "Azioni irreversibili di eliminazione dati su questo dispositivo."
+  },
+  "btnWipeAll": {
+    "message": "🗑️ Elimina Tutte le Note di Questo Browser"
+  }
+}

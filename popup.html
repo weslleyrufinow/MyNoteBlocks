@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyNoteBlocks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="site-badge">
+      <img id="site-favicon" class="site-favicon" src="icons/icon16.png" alt="Favicon">
+      <div class="site-info">
+        <span id="site-hostname" class="site-hostname" data-i18n="loading">Carregando...</span>
+        <div class="sync-status">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span id="sync-text" data-i18n="syncOk">Nuvem OK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Janela Flutuante (Always-on-Top / Picture-in-Picture) -->
+      <button id="btn-open-float" class="icon-btn" data-i18n-title="btnFloatTitle" title="Desacoplar em Janela Flutuante (Always-on-Top)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </button>
+
+      <!-- Abrir Side Panel -->
+      <button id="btn-open-sidepanel" class="icon-btn" data-i18n-title="btnSidePanelTitle" title="Fixar no Painel Lateral do Navegador">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+      </button>
+
+      <!-- Alternar Tema Claro/Escuro -->
+      <button id="btn-toggle-theme" class="icon-btn" data-i18n-title="btnThemeTitle" title="Alternar Tema Claro/Escuro">
+        <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+
+      <!-- Configurações e Backups -->
+      <button id="btn-open-options" class="icon-btn" data-i18n-title="btnOptionsTitle" title="Configurações de Sincronização & Backup">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ABAS -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="domain">
+      🌐 <span data-i18n="tabDomain">Este Domínio</span>
+    </button>
+    <button class="tab-btn" data-tab="page">
+      📄 <span data-i18n="tabPage">Esta Página</span>
+    </button>
+    <button class="tab-btn" data-tab="scratchpad">
+      📝 <span data-i18n="tabScratchpad">Rascunho</span>
+    </button>
+    <button class="tab-btn" data-tab="library">
+      📚 <span data-i18n="tabLibrary">Todas as Notas</span>
+    </button>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+
+    <!-- ABA: NOTA DO DOMÍNIO -->
+    <div id="pane-domain" class="tab-pane active">
+      <div class="editor-toolbar">
+        <button class="tool-btn" data-action="bold" data-i18n-title="toolBoldTitle" title="Negrito (**texto**)"><b>B</b></button>
+        <button class="tool-btn" data-action="italic" data-i18n-title="toolItalicTitle" title="Itálico (*texto*)"><i>I</i></button>
+        <button class="tool-btn" data-action="heading" data-i18n-title="toolHeadingTitle" title="Título (## Título)">H2</button>
+        <span class="tool-separator"></span>
+        <button class="tool-btn" data-action="list" data-i18n-title="toolListTitle" title="Lista com marcadores (- item)">•—</button>
+        <button class="tool-btn" data-action="task" data-i18n-title="toolTaskTitle" title="Checklist / Tarefa ([ ] tarefa)">☑</button>
+        <button class="tool-btn" data-action="code" data-i18n-title="toolCodeTitle" title="Código (`código`)">&lt;/&gt;</button>
+        <button class="tool-btn" data-action="link" data-i18n-title="toolLinkTitle" title="Inserir Link ([texto](url))">🔗</button>
+        <span class="tool-separator"></span>
+        <select class="paper-select" data-i18n-title="paperSelectTitle" title="Estilo de Folha / Caderno">
+          <option value="standard" data-i18n="paperStandard">📄 Bloco Padrão</option>
+          <option value="vintage" data-i18n="paperVintage">📜 Caderno Antigo</option>
+          <option value="lined" data-i18n="paperLined">📝 Pautado Escolar</option>
+          <option value="sticky" data-i18n="paperSticky">📌 Post-it Amarelo</option>
+        </select>
+        <button class="tool-btn" data-action="copy" data-i18n-title="toolCopyTitle" title="Copiar nota inteira">📋</button>
+        <button class="toggle-preview-btn" data-target="domain" data-i18n="btnPreview" data-i18n-title="btnPreviewTitle" title="Visualizar Markdown formatado">👁️ Visualizar</button>
+      </div>
+
+      <div class="editor-wrapper">
+        <textarea id="editor-domain" class="note-textarea" data-i18n-placeholder="placeholderDomain" placeholder="Digite aqui suas anotações para este site inteiro..."></textarea>
+        <div id="preview-domain" class="markdown-preview"></div>
+      </div>
+    </div>
+
+    <!-- ABA: NOTA DA PÁGINA ESPECÍFICA -->
+    <div id="pane-page" class="tab-pane">
+      <div class="editor-toolbar">
+        <button class="tool-btn" data-action="bold" data-i18n-title="toolBoldTitle" title="Negrito"><b>B</b></button>
+        <button class="tool-btn" data-action="italic" data-i18n-title="toolItalicTitle" title="Itálico"><i>I</i></button>
+        <button class="tool-btn" data-action="heading" data-i18n-title="toolHeadingTitle" title="Título">H2</button>
+        <span class="tool-separator"></span>
+        <button class="tool-btn" data-action="list" data-i18n-title="toolListTitle" title="Lista">•—</button>
+        <button class="tool-btn" data-action="task" data-i18n-title="toolTaskTitle" title="Checklist">☑</button>
+        <button class="tool-btn" data-action="code" data-i18n-title="toolCodeTitle" title="Código">&lt;/&gt;</button>
+        <button class="tool-btn" data-action="link" data-i18n-title="toolLinkTitle" title="Link">🔗</button>
+        <span class="tool-separator"></span>
+        <select class="paper-select" data-i18n-title="paperSelectTitle" title="Estilo de Folha / Caderno">
+          <option value="standard" data-i18n="paperStandard">📄 Bloco Padrão</option>
+          <option value="vintage" data-i18n="paperVintage">📜 Caderno Antigo</option>
+          <option value="lined" data-i18n="paperLined">📝 Pautado Escolar</option>
+          <option value="sticky" data-i18n="paperSticky">📌 Post-it Amarelo</option>
+        </select>
+        <button class="tool-btn" data-action="copy" data-i18n-title="toolCopyTitle" title="Copiar nota">📋</button>
+        <button class="toggle-preview-btn" data-target="page" data-i18n="btnPreview" data-i18n-title="btnPreviewTitle" title="Visualizar Markdown">👁️ Visualizar</button>
+      </div>
+
+      <div class="editor-wrapper">
+        <textarea id="editor-page" class="note-textarea" data-i18n-placeholder="placeholderPage" placeholder="Anotações exclusivas desta URL exata..."></textarea>
+        <div id="preview-page" class="markdown-preview"></div>
+      </div>
+    </div>
+
+    <!-- ABA: RASCUNHO GLOBAL -->
+    <div id="pane-scratchpad" class="tab-pane">
+      <div class="scratchpad-container">
+        <div class="editor-toolbar">
+          <button class="tool-btn" data-action="bold" data-i18n-title="toolBoldTitle" title="Negrito"><b>B</b></button>
+          <button class="tool-btn" data-action="italic" data-i18n-title="toolItalicTitle" title="Itálico"><i>I</i></button>
+          <button class="tool-btn" data-action="task" data-i18n-title="toolTaskTitle" title="Checklist">☑</button>
+          <button class="tool-btn" data-action="code" data-i18n-title="toolCodeTitle" title="Código">&lt;/&gt;</button>
+          <span class="tool-separator"></span>
+          <select class="paper-select" data-i18n-title="paperSelectTitle" title="Estilo de Folha / Caderno">
+            <option value="standard" data-i18n="paperStandard">📄 Bloco Padrão</option>
+            <option value="vintage" data-i18n="paperVintage">📜 Caderno Antigo</option>
+            <option value="lined" data-i18n="paperLined">📝 Pautado Escolar</option>
+            <option value="sticky" data-i18n="paperSticky">📌 Post-it Amarelo</option>
+          </select>
+          <button class="tool-btn" data-action="copy" data-i18n-title="toolCopyTitle" title="Copiar rascunho">📋</button>
+          <button class="tool-btn" id="btn-clear-scratchpad" data-i18n-title="toolClearScratchpadTitle" title="Limpar rascunho">🗑️</button>
+          <button class="toggle-preview-btn" data-target="scratchpad" data-i18n="btnPreview" data-i18n-title="btnPreviewTitle" title="Visualizar Markdown">👁️ Visualizar</button>
+        </div>
+        <div class="editor-wrapper">
+          <textarea id="editor-scratchpad" class="note-textarea" data-i18n-placeholder="placeholderScratchpad" placeholder="Bloco rápido para anotações gerais..."></textarea>
+          <div id="preview-scratchpad" class="markdown-preview"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: TODAS AS NOTAS (BIBLIOTECA) -->
+    <div id="pane-library" class="tab-pane">
+      <div class="library-pane">
+        <div class="library-search-box">
+          <input type="text" id="library-search" class="search-input" data-i18n-placeholder="placeholderLibrarySearch" placeholder="🔍 Pesquisar em todas as notas e sites...">
+          <select id="library-filter" class="library-filter-select">
+            <option value="all" data-i18n="filterAll">Todas</option>
+            <option value="domain" data-i18n="filterDomains">Domínios</option>
+            <option value="page" data-i18n="filterPages">Páginas</option>
+          </select>
+        </div>
+        <div id="notes-list" class="notes-list">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <span id="footer-notes-count">0</span>
+      <span>•</span>
+      <span id="footer-storage-info" data-i18n="footerSyncActive">Sync Cloud Ativo</span>
+    </div>
+    <div class="footer-right">
+      <a id="footer-export-btn" class="footer-link" data-i18n="footerExport">Exportar</a>
+      <span>•</span>
+      <a id="footer-options-link" class="footer-link" data-i18n="footerOptions">Configurações</a>
+    </div>
+  </footer>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="i18n.js"></script>
+  <script src="sync-service.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

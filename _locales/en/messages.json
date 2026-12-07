@@ -1,0 +1,353 @@
+{
+  "extName": {
+    "message": "MyNoteBlocks - Site Notepad"
+  },
+  "extDescription": {
+    "message": "Contextual notepad per website and page with free, persistent cloud sync (Browser Sync, Google Drive & GitHub Gist)."
+  },
+  "actionTitle": {
+    "message": "MyNoteBlocks (Click to open)"
+  },
+  "commandOpenSidePanel": {
+    "message": "Open MyNoteBlocks side panel"
+  },
+  "contextSaveSelection": {
+    "message": "📝 Save selection to MyNoteBlocks"
+  },
+  "contextSavedFrom": {
+    "message": "Saved from"
+  },
+  "contextNotesOf": {
+    "message": "Notes for $1"
+  },
+  "loading": {
+    "message": "Loading..."
+  },
+  "sidePanelTitle": {
+    "message": "Side Panel"
+  },
+  "sidePanelPageTitle": {
+    "message": "MyNoteBlocks - Side Panel"
+  },
+  "syncOk": {
+    "message": "Cloud OK"
+  },
+  "syncSaving": {
+    "message": "Saving..."
+  },
+  "syncLocalFull": {
+    "message": "Local (Sync full)"
+  },
+  "syncSavedLocal": {
+    "message": "Saved Locally"
+  },
+  "syncError": {
+    "message": "Save error"
+  },
+  "btnFloatTitle": {
+    "message": "Pop out into Floating Window (Always-on-Top)"
+  },
+  "btnSidePanelTitle": {
+    "message": "Pin to Browser Side Panel"
+  },
+  "btnRefreshTitle": {
+    "message": "Refresh for current active tab"
+  },
+  "btnThemeTitle": {
+    "message": "Toggle Light/Dark Theme"
+  },
+  "btnOptionsTitle": {
+    "message": "Sync & Backup Settings"
+  },
+  "tabDomain": {
+    "message": "This Domain"
+  },
+  "tabPage": {
+    "message": "This Page"
+  },
+  "tabScratchpad": {
+    "message": "Scratchpad"
+  },
+  "tabLibrary": {
+    "message": "All Notes"
+  },
+  "toolBoldTitle": {
+    "message": "Bold (**text**)"
+  },
+  "toolItalicTitle": {
+    "message": "Italic (*text*)"
+  },
+  "toolHeadingTitle": {
+    "message": "Heading (## Title)"
+  },
+  "toolListTitle": {
+    "message": "Bulleted List (- item)"
+  },
+  "toolTaskTitle": {
+    "message": "Checklist / Task ([ ] task)"
+  },
+  "toolCodeTitle": {
+    "message": "Code (`code`)"
+  },
+  "toolLinkTitle": {
+    "message": "Insert Link ([text](url))"
+  },
+  "toolCopyTitle": {
+    "message": "Copy entire note"
+  },
+  "toolClearScratchpadTitle": {
+    "message": "Clear scratchpad"
+  },
+  "paperSelectTitle": {
+    "message": "Paper / Notebook Style"
+  },
+  "paperStandard": {
+    "message": "📄 Standard Block"
+  },
+  "paperVintage": {
+    "message": "📜 Vintage Parchment"
+  },
+  "paperLined": {
+    "message": "📝 Ruled Notebook"
+  },
+  "paperSticky": {
+    "message": "📌 Yellow Sticky Note"
+  },
+  "btnPreview": {
+    "message": "👁️ Preview"
+  },
+  "btnPreviewTitle": {
+    "message": "Preview formatted Markdown"
+  },
+  "btnEdit": {
+    "message": "✏️ Edit"
+  },
+  "placeholderDomain": {
+    "message": "Type your notes for this entire website here (e.g., tips, links, tasks, credentials)..."
+  },
+  "placeholderPage": {
+    "message": "Notes exclusive to this exact URL (article, ticket, documentation, issue)..."
+  },
+  "placeholderScratchpad": {
+    "message": "Quick scratchpad for general notes, fast to-dos and drafts unrelated to any site..."
+  },
+  "placeholderLibrarySearch": {
+    "message": "🔍 Search across all notes and sites..."
+  },
+  "filterAll": {
+    "message": "All"
+  },
+  "filterDomains": {
+    "message": "Domains"
+  },
+  "filterPages": {
+    "message": "Pages"
+  },
+  "emptyLibraryTitle": {
+    "message": "No notes found."
+  },
+  "emptyLibraryHint": {
+    "message": "Browse any site and type your notes to see them here."
+  },
+  "badgeDomain": {
+    "message": "Domain"
+  },
+  "badgePage": {
+    "message": "Page"
+  },
+  "untitledNote": {
+    "message": "Untitled"
+  },
+  "btnOpenNote": {
+    "message": "Open"
+  },
+  "btnDeleteNoteTitle": {
+    "message": "Delete note"
+  },
+  "confirmDeleteNote": {
+    "message": "Are you sure you want to delete this note?"
+  },
+  "confirmClearScratchpad": {
+    "message": "Are you sure you want to clear the scratchpad?"
+  },
+  "toastNoteDeleted": {
+    "message": "Note deleted!"
+  },
+  "toastScratchpadCleared": {
+    "message": "Scratchpad cleared!"
+  },
+  "toastCopied": {
+    "message": "📋 Copied to clipboard!"
+  },
+  "toastThemeLight": {
+    "message": "Light Theme enabled"
+  },
+  "toastThemeDark": {
+    "message": "Dark Theme enabled"
+  },
+  "toastStyleChanged": {
+    "message": "Style: $1"
+  },
+  "toastFloatOpened": {
+    "message": "🪟 Floating window enabled (Always-on-Top)!"
+  },
+  "toastTabUpdated": {
+    "message": "Tab updated!"
+  },
+  "toastSidePanelShortcut": {
+    "message": "Press Ctrl+Shift+Y to open the Side Panel"
+  },
+  "toastBackupExported": {
+    "message": "💾 JSON backup exported!"
+  },
+  "footerNotesSingular": {
+    "message": "$1 saved note"
+  },
+  "footerNotesPlural": {
+    "message": "$1 saved notes"
+  },
+  "footerSyncActive": {
+    "message": "Cloud Sync Active"
+  },
+  "footerExport": {
+    "message": "Export"
+  },
+  "footerOptions": {
+    "message": "Settings"
+  },
+  "floatWindowTitle": {
+    "message": "MyNoteBlocks - Floating Window"
+  },
+  "optionsPageTitle": {
+    "message": "Settings & Cloud - MyNoteBlocks"
+  },
+  "optionsHeaderTitle": {
+    "message": "MyNoteBlocks - Cloud & Backup Settings"
+  },
+  "langSectionTitle": {
+    "message": "🌐 Interface Language"
+  },
+  "langSectionDesc": {
+    "message": "Automatically follows your browser language, or choose a preferred language manually."
+  },
+  "langAutoOption": {
+    "message": "Automatic (Browser language)"
+  },
+  "toastLanguageUpdated": {
+    "message": "🌐 Language updated!"
+  },
+  "nativeSyncTitle": {
+    "message": "☁️ Native Browser Sync (chrome.storage.sync)"
+  },
+  "nativeSyncActivePill": {
+    "message": "Active & Free"
+  },
+  "nativeSyncQuotaPill": {
+    "message": "Quota Full (100 KB)"
+  },
+  "nativeSyncWarnPill": {
+    "message": "Attention"
+  },
+  "nativeSyncDesc": {
+    "message": "Your notes sync automatically with your browser profile (with automatic chunking for notes larger than 8 KB, up to the browser 100 KB total limit)."
+  },
+  "statNotesLabel": {
+    "message": "Notes in Storage:"
+  },
+  "statLocalLabel": {
+    "message": "Local Storage:"
+  },
+  "statSyncLabel": {
+    "message": "Browser Sync Cloud:"
+  },
+  "btnForceNativeSync": {
+    "message": "🔄 Sync Browser Now"
+  },
+  "gdriveTitle": {
+    "message": "📁 Google Drive Sync (15 GB Free)"
+  },
+  "gdriveConnected": {
+    "message": "Connected"
+  },
+  "gdriveDisconnected": {
+    "message": "Disconnected"
+  },
+  "gdrivePending": {
+    "message": "Session Pending"
+  },
+  "gdriveDesc": {
+    "message": "Connect directly to your personal Google Drive to store automatic, private JSON backups inside the hidden app data folder (appDataFolder)."
+  },
+  "gdriveAdvancedSummary": {
+    "message": "Advanced configuration (Edge / Brave / Developer Mode)"
+  },
+  "gdriveClientIdLabel": {
+    "message": "Google OAuth Client ID (Web Application):"
+  },
+  "gdriveRedirectLabel": {
+    "message": "Redirect URI:"
+  },
+  "btnCopyRedirect": {
+    "message": "📋 Copy URL"
+  },
+  "btnConnectGdrive": {
+    "message": "🔑 Connect with Google Drive"
+  },
+  "btnSyncGdrive": {
+    "message": "🔄 Sync Now"
+  },
+  "btnDisconnect": {
+    "message": "Disconnect"
+  },
+  "gdriveAutoSyncLabel": {
+    "message": "Automatically sync to Google Drive after every note edit"
+  },
+  "gistTitle": {
+    "message": "🛡️ Personal Cloud Backup (GitHub Gist - 100% Free & Unlimited)"
+  },
+  "gistOptionalPill": {
+    "message": "Optional"
+  },
+  "gistConfiguredPill": {
+    "message": "Configured"
+  },
+  "gistSyncedPill": {
+    "message": "Synced"
+  },
+  "gistTokenLabel": {
+    "message": "GitHub Personal Access Token (Scope: gist):"
+  },
+  "gistAutoSyncLabel": {
+    "message": "Automatically sync to GitHub Cloud after every note edit"
+  },
+  "btnSaveGist": {
+    "message": "💾 Save Token & Sync Now"
+  },
+  "exportSectionTitle": {
+    "message": "📦 File Export & Import"
+  },
+  "exportSectionDesc": {
+    "message": "Export your notes to open formats for Obsidian, Notion, or offline backup."
+  },
+  "btnExportJson": {
+    "message": "⬇️ Export Full Backup (.JSON)"
+  },
+  "btnExportMd": {
+    "message": "📄 Export All as Markdown (.MD)"
+  },
+  "importLabel": {
+    "message": "Restore from a Backup File:"
+  },
+  "btnImportJson": {
+    "message": "⬆️ Select JSON File to Restore"
+  },
+  "dangerTitle": {
+    "message": "⚠️ Danger Zone"
+  },
+  "dangerDesc": {
+    "message": "Irreversible data deletion actions on this device."
+  },
+  "btnWipeAll": {
+    "message": "🗑️ Delete All Notes on This Browser"
+  }
+}

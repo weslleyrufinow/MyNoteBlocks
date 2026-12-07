@@ -1,0 +1,353 @@
+{
+  "extName": {
+    "message": "MyNoteBlocks - サイト別メモ帳"
+  },
+  "extDescription": {
+    "message": "サイトやページごとにメモを残せる、無料のクラウド同期（ブラウザ同期・Googleドライブ・GitHub Gist）対応メモ帳。"
+  },
+  "actionTitle": {
+    "message": "MyNoteBlocks（クリックして開く）"
+  },
+  "commandOpenSidePanel": {
+    "message": "MyNoteBlocks サイドパネルを開く"
+  },
+  "contextSaveSelection": {
+    "message": "📝 選択範囲を MyNoteBlocks に保存"
+  },
+  "contextSavedFrom": {
+    "message": "保存元:"
+  },
+  "contextNotesOf": {
+    "message": "$1 のメモ"
+  },
+  "loading": {
+    "message": "読み込み中..."
+  },
+  "sidePanelTitle": {
+    "message": "サイドパネル"
+  },
+  "sidePanelPageTitle": {
+    "message": "MyNoteBlocks - サイドパネル"
+  },
+  "syncOk": {
+    "message": "同期OK"
+  },
+  "syncSaving": {
+    "message": "保存中..."
+  },
+  "syncLocalFull": {
+    "message": "ローカル (同期上限)"
+  },
+  "syncSavedLocal": {
+    "message": "ローカル保存"
+  },
+  "syncError": {
+    "message": "保存エラー"
+  },
+  "btnFloatTitle": {
+    "message": "フローティングウィンドウで開く（常に手前表示）"
+  },
+  "btnSidePanelTitle": {
+    "message": "ブラウザのサイドパネルに固定"
+  },
+  "btnRefreshTitle": {
+    "message": "現在のアクティブタブに合わせて更新"
+  },
+  "btnThemeTitle": {
+    "message": "ライト/ダークテーマ切替"
+  },
+  "btnOptionsTitle": {
+    "message": "同期・バックアップ設定"
+  },
+  "tabDomain": {
+    "message": "このドメイン"
+  },
+  "tabPage": {
+    "message": "このページ"
+  },
+  "tabScratchpad": {
+    "message": "クイックメモ"
+  },
+  "tabLibrary": {
+    "message": "すべてのメモ"
+  },
+  "toolBoldTitle": {
+    "message": "太字 (**テキスト**)"
+  },
+  "toolItalicTitle": {
+    "message": "斜体 (*テキスト*)"
+  },
+  "toolHeadingTitle": {
+    "message": "見出し (## タイトル)"
+  },
+  "toolListTitle": {
+    "message": "箇条書き (- 項目)"
+  },
+  "toolTaskTitle": {
+    "message": "チェックリスト ([ ] タスク)"
+  },
+  "toolCodeTitle": {
+    "message": "コード (`code`)"
+  },
+  "toolLinkTitle": {
+    "message": "リンク挿入 ([テキスト](url))"
+  },
+  "toolCopyTitle": {
+    "message": "メモ全体をコピー"
+  },
+  "toolClearScratchpadTitle": {
+    "message": "クイックメモを消去"
+  },
+  "paperSelectTitle": {
+    "message": "用紙・ノートスタイル"
+  },
+  "paperStandard": {
+    "message": "📄 標準ブロック"
+  },
+  "paperVintage": {
+    "message": "📜 ヴィンテージ羊皮紙"
+  },
+  "paperLined": {
+    "message": "📝 罫線ノート"
+  },
+  "paperSticky": {
+    "message": "📌 黄色い付箋"
+  },
+  "btnPreview": {
+    "message": "👁️ プレビュー"
+  },
+  "btnPreviewTitle": {
+    "message": "Markdownプレビューを表示"
+  },
+  "btnEdit": {
+    "message": "✏️ 編集"
+  },
+  "placeholderDomain": {
+    "message": "このサイト全体に関するメモを入力（ヒント、リンク、タスクなど）..."
+  },
+  "placeholderPage": {
+    "message": "この特定URL専用のメモ（記事、チケット、ドキュメントなど）..."
+  },
+  "placeholderScratchpad": {
+    "message": "サイトに紐づかない汎用メモやToDo、下書き用のクイックメモ..."
+  },
+  "placeholderLibrarySearch": {
+    "message": "🔍 すべてのメモとサイトを検索..."
+  },
+  "filterAll": {
+    "message": "すべて"
+  },
+  "filterDomains": {
+    "message": "ドメイン"
+  },
+  "filterPages": {
+    "message": "ページ"
+  },
+  "emptyLibraryTitle": {
+    "message": "メモが見つかりません。"
+  },
+  "emptyLibraryHint": {
+    "message": "任意のサイトでメモを入力するとここに表示されます。"
+  },
+  "badgeDomain": {
+    "message": "ドメイン"
+  },
+  "badgePage": {
+    "message": "ページ"
+  },
+  "untitledNote": {
+    "message": "無題"
+  },
+  "btnOpenNote": {
+    "message": "開く"
+  },
+  "btnDeleteNoteTitle": {
+    "message": "メモを削除"
+  },
+  "confirmDeleteNote": {
+    "message": "このメモを削除してもよろしいですか？"
+  },
+  "confirmClearScratchpad": {
+    "message": "クイックメモを消去してもよろしいですか？"
+  },
+  "toastNoteDeleted": {
+    "message": "メモを削除しました！"
+  },
+  "toastScratchpadCleared": {
+    "message": "クイックメモを消去しました！"
+  },
+  "toastCopied": {
+    "message": "📋 クリップボードにコピーしました！"
+  },
+  "toastThemeLight": {
+    "message": "ライトテーマを有効にしました"
+  },
+  "toastThemeDark": {
+    "message": "ダークテーマを有効にしました"
+  },
+  "toastStyleChanged": {
+    "message": "スタイル: $1"
+  },
+  "toastFloatOpened": {
+    "message": "🪟 フローティングウィンドウを有効にしました！"
+  },
+  "toastTabUpdated": {
+    "message": "タブを更新しました！"
+  },
+  "toastSidePanelShortcut": {
+    "message": "Ctrl+Shift+Y でサイドパネルを開けます"
+  },
+  "toastBackupExported": {
+    "message": "💾 JSONバックアップを書き出しました！"
+  },
+  "footerNotesSingular": {
+    "message": "$1 件のメモ"
+  },
+  "footerNotesPlural": {
+    "message": "$1 件のメモ"
+  },
+  "footerSyncActive": {
+    "message": "クラウド同期有効"
+  },
+  "footerExport": {
+    "message": "エクスポート"
+  },
+  "footerOptions": {
+    "message": "設定"
+  },
+  "floatWindowTitle": {
+    "message": "MyNoteBlocks - フローティングウィンドウ"
+  },
+  "optionsPageTitle": {
+    "message": "設定とクラウド - MyNoteBlocks"
+  },
+  "optionsHeaderTitle": {
+    "message": "MyNoteBlocks - クラウド・バックアップ設定"
+  },
+  "langSectionTitle": {
+    "message": "🌐 表示言語"
+  },
+  "langSectionDesc": {
+    "message": "ブラウザの言語に自動で合わせるか、手動で言語を選択できます。"
+  },
+  "langAutoOption": {
+    "message": "自動（ブラウザの言語）"
+  },
+  "toastLanguageUpdated": {
+    "message": "🌐 言語を更新しました！"
+  },
+  "nativeSyncTitle": {
+    "message": "☁️ ブラウザ標準同期 (chrome.storage.sync)"
+  },
+  "nativeSyncActivePill": {
+    "message": "有効・無料"
+  },
+  "nativeSyncQuotaPill": {
+    "message": "容量上限 (100 KB)"
+  },
+  "nativeSyncWarnPill": {
+    "message": "注意"
+  },
+  "nativeSyncDesc": {
+    "message": "ブラウザのプロファイルと自動同期されます（8 KBを超えるメモは自動分割され、合計100 KBまで保存可能）。"
+  },
+  "statNotesLabel": {
+    "message": "保存メモ数:"
+  },
+  "statLocalLabel": {
+    "message": "ローカル容量:"
+  },
+  "statSyncLabel": {
+    "message": "ブラウザ同期容量:"
+  },
+  "btnForceNativeSync": {
+    "message": "🔄 今すぐブラウザ同期"
+  },
+  "gdriveTitle": {
+    "message": "📁 Google ドライブ同期 (15 GB 無料)"
+  },
+  "gdriveConnected": {
+    "message": "接続済み"
+  },
+  "gdriveDisconnected": {
+    "message": "未接続"
+  },
+  "gdrivePending": {
+    "message": "再認証が必要"
+  },
+  "gdriveDesc": {
+    "message": "個人の Google ドライブに直接接続し、アプリ専用の非表示フォルダ（appDataFolder）にJSONバックアップを自動保存します。"
+  },
+  "gdriveAdvancedSummary": {
+    "message": "詳細設定（Edge / Brave / デベロッパーモード向け）"
+  },
+  "gdriveClientIdLabel": {
+    "message": "Google OAuth クライアント ID（ウェブアプリケーション）:"
+  },
+  "gdriveRedirectLabel": {
+    "message": "リダイレクト URI:"
+  },
+  "btnCopyRedirect": {
+    "message": "📋 URLをコピー"
+  },
+  "btnConnectGdrive": {
+    "message": "🔑 Google ドライブに接続"
+  },
+  "btnSyncGdrive": {
+    "message": "🔄 今すぐ同期"
+  },
+  "btnDisconnect": {
+    "message": "切断"
+  },
+  "gdriveAutoSyncLabel": {
+    "message": "メモを編集するたびに Google ドライブへ自動同期する"
+  },
+  "gistTitle": {
+    "message": "🛡️ 個人クラウドバックアップ (GitHub Gist - 完全無料・無制限)"
+  },
+  "gistOptionalPill": {
+    "message": "任意"
+  },
+  "gistConfiguredPill": {
+    "message": "設定済み"
+  },
+  "gistSyncedPill": {
+    "message": "同期済み"
+  },
+  "gistTokenLabel": {
+    "message": "GitHub Personal Access Token (権限: gist):"
+  },
+  "gistAutoSyncLabel": {
+    "message": "メモを編集するたびに GitHub へ自動同期する"
+  },
+  "btnSaveGist": {
+    "message": "💾 トークンを保存して同期"
+  },
+  "exportSectionTitle": {
+    "message": "📦 ファイルのエクスポート・インポート"
+  },
+  "exportSectionDesc": {
+    "message": "ObsidianやNotionで開けるオープン形式やオフラインバックアップ用に書き出します。"
+  },
+  "btnExportJson": {
+    "message": "⬇️ 完全バックアップを書き出す (.JSON)"
+  },
+  "btnExportMd": {
+    "message": "📄 すべて Markdown で書き出す (.MD)"
+  },
+  "importLabel": {
+    "message": "バックアップファイルから復元:"
+  },
+  "btnImportJson": {
+    "message": "⬆️ 復元する JSON ファイルを選択"
+  },
+  "dangerTitle": {
+    "message": "⚠️ 危険ゾーン"
+  },
+  "dangerDesc": {
+    "message": "この端末上のデータを完全に削除する取り消し不能な操作です。"
+  },
+  "btnWipeAll": {
+    "message": "🗑️ このブラウザのすべてのメモを削除"
+  }
+}
