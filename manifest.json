@@ -34,7 +34,7 @@
     "https://oauth2.googleapis.com/*"
   ],
   "oauth2": {
-    "client_id": "SEU_CLIENT_ID_GOOGLE.apps.googleusercontent.com",
+    "client_id": "638930616873-d1j26vrujguprkb1m7nlcdng16lh8e6v.apps.googleusercontent.com",
     "scopes": [
       "https://www.googleapis.com/auth/drive.appdata"
     ]
