@@ -13,9 +13,9 @@
       <img id="site-favicon" class="site-favicon" src="icons/icon16.png" alt="Favicon">
       <div class="site-info">
         <span id="site-hostname" class="site-hostname" data-i18n="loading">Carregando...</span>
-        <div class="sync-status">
-          <span id="sync-dot" class="sync-dot"></span>
-          <span id="sync-text" data-i18n="syncOk">Nuvem OK</span>
+        <div id="sync-status-btn" class="sync-status" style="cursor:pointer;" data-i18n-title="syncStatusClickTitle" title="Clique para configurar backup permanente">
+          <span id="sync-dot" class="sync-dot warning"></span>
+          <span id="sync-text" data-i18n="syncBrowserOnly">Apenas no navegador</span>
         </div>
       </div>
     </div>
@@ -58,6 +58,15 @@
       📚 <span data-i18n="tabLibrary">Todas as Notas</span>
     </button>
   </nav>
+
+  <!-- BANNER DE RESTAURAÇÃO / PROTEÇÃO (quando sem notas ou pasta precisando reautorizar) -->
+  <div id="restore-banner" style="display:none;padding:8px 12px;background:var(--accent-light);border-bottom:1px solid var(--border-color);font-size:12px;align-items:center;justify-content:space-between;gap:8px;">
+    <span id="restore-banner-text" data-i18n="restoreBannerText">Já usava o MyNoteBlocks? Restaure suas notas ou ative o backup automático.</span>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button id="btn-restore-banner-action" class="btn btn-primary" style="padding:4px 9px;font-size:11px;" data-i18n="btnRestoreBannerAction">Restaurar / Proteger</button>
+      <button id="btn-dismiss-restore-banner" class="icon-btn" style="padding:2px 6px;font-size:12px;" title="Fechar">×</button>
+    </div>
+  </div>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main class="main-content">
@@ -182,6 +191,7 @@
 
   <!-- SCRIPTS -->
   <script src="i18n.js"></script>
+  <script src="local-backup.js"></script>
   <script src="sync-service.js"></script>
   <script src="popup.js"></script>
 </body>

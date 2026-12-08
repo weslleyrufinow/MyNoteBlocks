@@ -58,7 +58,39 @@
       </div>
     </div>
 
-    <!-- CAMADA 2: GOOGLE DRIVE (OFICIAL, 15 GB GRÁTIS) -->
+    <!-- CAMADA 2: PASTA LOCAL AUTOMÁTICA (SOBREVIVE À DESINSTALAÇÃO) -->
+    <div class="section-box">
+      <div class="section-title">
+        <span data-i18n="localBackupTitle">💾 Backup Automático em Pasta Local</span>
+        <span id="local-backup-pill" class="badge-pill badge-warning" data-i18n="localBackupNotConfigured">Não configurado</span>
+      </div>
+      <p class="section-desc" data-i18n="localBackupDesc">
+        Escolha uma pasta no seu computador (ex.: Documentos, OneDrive ou MEGA) para salvar cópias automáticas silenciosas (mynoteblocks-latest.json + últimos 7 dias), sobrevivendo a qualquer desinstalação.
+      </p>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button id="btn-pick-local-folder" class="btn btn-primary" data-i18n="btnPickLocalFolder">
+          📂 Escolher Pasta de Backup
+        </button>
+        <button id="btn-reauth-local-folder" class="btn btn-primary" style="display:none;" data-i18n="btnReauthLocalFolder">
+          🔓 Reautorizar Pasta
+        </button>
+        <button id="btn-run-local-backup" class="btn btn-secondary" style="display:none;" data-i18n="btnRunLocalBackup">
+          💾 Salvar Backup Agora
+        </button>
+        <button id="btn-restore-local-folder" class="btn btn-secondary" style="display:none;" data-i18n="btnRestoreLocalFolder">
+          ♻️ Restaurar desta Pasta
+        </button>
+        <button id="btn-disable-local-folder" class="btn btn-danger" style="display:none;padding:8px 10px;" data-i18n="btnDisableLocalFolder">
+          Remover
+        </button>
+        <span id="local-backup-feedback" style="font-size:12px;color:var(--text-secondary);"></span>
+      </div>
+      <div id="local-backup-info" style="margin-top:10px;display:none;font-size:12px;color:var(--text-secondary);">
+        📁 <strong id="local-backup-folder-name"></strong> — <span id="local-backup-last-time"></span>
+      </div>
+    </div>
+
+    <!-- CAMADA 3: GOOGLE DRIVE (OFICIAL, 15 GB GRÁTIS) -->
     <div class="section-box">
       <div class="section-title">
         <span data-i18n="gdriveTitle">📁 Sincronização com Google Drive (15 GB Grátis)</span>
@@ -108,18 +140,41 @@
       </details>
     </div>
 
-    <!-- CAMADA 3: GITHUB GIST NUVEM (ILIMITADO E À PROVA DE FALHAS) -->
+    <!-- CAMADA 4: GITHUB GIST NUVEM (DEVICE FLOW 1-CLIQUE) -->
     <div class="section-box">
       <div class="section-title">
-        <span data-i18n="gistTitle">🛡️ Backup em Nuvem Própria (GitHub Gist - 100% Grátis & Ilimitado)</span>
-        <span id="gist-status-pill" class="badge-pill badge-warning" data-i18n="gistOptionalPill">Opcional</span>
+        <span data-i18n="gistTitle">🛡️ Backup na Nuvem do GitHub (100% Grátis & Ilimitado)</span>
+        <span id="gist-status-pill" class="badge-pill badge-warning" data-i18n="gdriveDisconnected">Desconectado</span>
+      </div>
+      <p class="section-desc" data-i18n="githubDesc">
+        Salve e restaure suas anotações automaticamente em um Gist privado na sua conta do GitHub.
+      </p>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button id="btn-connect-github" class="btn btn-primary" data-i18n="btnConnectGithub">
+          🔑 Conectar com GitHub
+        </button>
+        <button id="btn-sync-github" class="btn btn-secondary" style="display:none;" data-i18n="btnSyncGdrive">
+          🔄 Sincronizar Agora
+        </button>
+        <button id="btn-disconnect-github" class="btn btn-danger" style="display:none;padding:8px 10px;" data-i18n="btnDisconnect">
+          Desconectar
+        </button>
+        <span id="gist-sync-feedback" style="font-size:12px;color:var(--text-secondary);"></span>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="gist-token" data-i18n="gistTokenLabel">Personal Access Token do GitHub (Permissão: gist):</label>
-        <input type="password" id="gist-token" class="form-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
-        <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">
-          <a href="https://github.com/settings/tokens" target="_blank" style="color:var(--accent);">github.com/settings/tokens</a> → "Generate new token (classic)" → <strong>gist</strong>
+      <div id="github-device-box" style="display:none;margin-top:12px;padding:12px;background:var(--bg-secondary);border:1px solid var(--accent);border-radius:var(--radius-sm);">
+        <div style="font-size:12.5px;margin-bottom:8px;" data-i18n="githubDevicePrompt">
+          Autorize no GitHub usando o código abaixo:
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <code id="github-device-code" style="font-size:18px;font-weight:700;letter-spacing:2px;padding:6px 12px;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:6px;user-select:all;">----</code>
+          <button id="btn-open-github-device" type="button" class="btn btn-primary" data-i18n="btnOpenGithubDevice">
+            📋 Copiar Código e Abrir GitHub
+          </button>
+          <button id="btn-cancel-github-device" type="button" class="btn btn-secondary" data-i18n="btnCancel">
+            Cancelar
+          </button>
         </div>
       </div>
 
@@ -130,16 +185,29 @@
         </label>
       </div>
 
-      <div style="display:flex;gap:10px;margin-top:14px;align-items:center;">
-        <button id="btn-save-gist" class="btn btn-primary" data-i18n="btnSaveGist">
-          💾 Salvar Token & Sincronizar Agora
-        </button>
-        <span id="gist-sync-feedback" style="font-size:12px;color:var(--text-secondary);"></span>
-      </div>
-
       <div id="gist-link-container" style="margin-top:10px;display:none;font-size:12px;">
         🔗 <a id="gist-url" href="#" target="_blank" style="color:var(--accent);">Gist</a>
       </div>
+
+      <details id="gist-advanced-box" style="margin-top:12px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:10px;">
+        <summary style="cursor:pointer;color:var(--accent);font-weight:500;" data-i18n="githubAdvancedSummary">
+          Configuração avançada (OAuth Client ID ou Token Manual)
+        </summary>
+        <div class="form-group" style="margin-top:10px;">
+          <label class="form-label" for="github-client-id" data-i18n="githubClientIdLabel">GitHub OAuth App Client ID (Device Flow):</label>
+          <input type="text" id="github-client-id" class="form-input" placeholder="Ov23liXXXXXXXXXXXXXX">
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label class="form-label" for="gist-token" data-i18n="gistTokenLabel">Personal Access Token do GitHub (Permissão: gist):</label>
+          <input type="password" id="gist-token" class="form-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">
+            <a href="https://github.com/settings/tokens" target="_blank" style="color:var(--accent);">github.com/settings/tokens</a> → "Generate new token (classic)" → <strong>gist</strong>
+          </div>
+        </div>
+        <button id="btn-save-gist" type="button" class="btn btn-secondary" style="margin-top:6px;" data-i18n="btnSaveGist">
+          💾 Salvar Token Manual & Sincronizar
+        </button>
+      </details>
     </div>
 
     <!-- CAMADA 4: BACKUPS MANUAIS & EXPORTAÇÃO -->
@@ -188,6 +256,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="i18n.js"></script>
+  <script src="local-backup.js"></script>
   <script src="sync-service.js"></script>
   <script src="options.js"></script>
 </body>

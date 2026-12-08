@@ -28,6 +28,11 @@ const dom = {
   siteHostname: document.getElementById('site-hostname'),
   syncDot: document.getElementById('sync-dot'),
   syncText: document.getElementById('sync-text'),
+  syncStatusBtn: document.getElementById('sync-status-btn'),
+  restoreBanner: document.getElementById('restore-banner'),
+  restoreBannerText: document.getElementById('restore-banner-text'),
+  btnRestoreBannerAction: document.getElementById('btn-restore-banner-action'),
+  btnDismissRestoreBanner: document.getElementById('btn-dismiss-restore-banner'),
   btnOpenFloat: document.getElementById('btn-open-float'),
   btnOpenSidepanel: document.getElementById('btn-open-sidepanel'),
   btnToggleTheme: document.getElementById('btn-toggle-theme'),
@@ -67,6 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   applyPaperStyle(service.getConfig().paperStyle || 'standard');
   await loadActiveBrowserTab();
   setupEventListeners();
+  await updateProtectionUI();
   updateFooterInfo();
 });
 
@@ -217,7 +223,7 @@ async function performSave(type) {
     if (nativeStatus && !nativeStatus.ok) {
       setSyncStatus('warning', nativeStatus.quotaExceeded ? t('syncLocalFull', [], 'Local (Sync cheio)') : t('syncSavedLocal', [], 'Salvo Local'));
     } else {
-      setSyncStatus('synced', t('syncOk', [], 'Nuvem OK'));
+      await updateProtectionUI();
     }
     updateFooterInfo();
 
@@ -242,6 +248,49 @@ function setSyncStatus(status, text) {
     dom.syncDot.classList.add('warning');
   } else if (status === 'error') {
     dom.syncDot.classList.add('error');
+  }
+}
+
+async function updateProtectionUI() {
+  const protection = service.getBackupProtectionStatus();
+  let localNeedsReauth = false;
+
+  if (service.config.localBackupEnabled && typeof LocalFolderBackup !== 'undefined') {
+    const localStatus = await LocalFolderBackup.getStatus();
+    if (localStatus.configured && localStatus.permission !== 'granted') {
+      localNeedsReauth = true;
+    }
+  }
+
+  if (localNeedsReauth) {
+    setSyncStatus('warning', t('syncReauthFolder', [], 'Reautorizar Pasta'));
+    if (dom.restoreBanner && dom.restoreBannerText && dom.btnRestoreBannerAction) {
+      dom.restoreBannerText.textContent = t('reauthBannerText', [], 'Clique para reautorizar a pasta de backup automático.');
+      dom.btnRestoreBannerAction.textContent = t('btnReauthLocalFolder', [], '🔓 Reautorizar Pasta');
+      dom.restoreBanner.dataset.mode = 'reauth';
+      dom.restoreBanner.style.display = 'flex';
+    }
+  } else if (protection.isProtected) {
+    setSyncStatus('synced', t('syncProtected', [], 'Backup Protegido'));
+    if (dom.restoreBanner) dom.restoreBanner.style.display = 'none';
+  } else if (protection.nativeQuotaExceeded) {
+    setSyncStatus('warning', t('syncLocalFull', [], 'Local (Sync cheio)'));
+  } else {
+    setSyncStatus('warning', t('syncBrowserOnly', [], 'Apenas no navegador'));
+    if (dom.restoreBanner && !sessionStorage.getItem('mnb_banner_dismissed')) {
+      if (service.cache.size === 0) {
+        dom.restoreBannerText.textContent = t('restoreBannerText', [], 'Já usava o MyNoteBlocks? Restaure suas notas ou ative o backup automático.');
+        dom.btnRestoreBannerAction.textContent = t('btnRestoreBannerAction', [], 'Restaurar / Proteger');
+        dom.restoreBanner.dataset.mode = 'options';
+        dom.restoreBanner.style.display = 'flex';
+      }
+    }
+  }
+
+  if (dom.footerStorageInfo) {
+    dom.footerStorageInfo.textContent = protection.isProtected
+      ? t('footerProtected', [], 'Backup Automático Ativo')
+      : t('footerBrowserOnly', [], 'Sync apenas navegador');
   }
 }
 
@@ -736,6 +785,36 @@ function setupEventListeners() {
 
   if (dom.footerOptionsLink) {
     dom.footerOptionsLink.addEventListener('click', openOptionsPage);
+  }
+
+  if (dom.syncStatusBtn) {
+    dom.syncStatusBtn.addEventListener('click', openOptionsPage);
+  }
+
+  if (dom.btnRestoreBannerAction) {
+    dom.btnRestoreBannerAction.addEventListener('click', async () => {
+      if (dom.restoreBanner && dom.restoreBanner.dataset.mode === 'reauth' && typeof LocalFolderBackup !== 'undefined') {
+        try {
+          const res = await LocalFolderBackup.writeBackup(service.exportAsJSON(), { requestPermission: true });
+          if (res.ok) {
+            await service.saveConfig({ lastLocalBackupTime: res.timestamp });
+            showToast(t('toastFolderReauthorized', [], '🔓 Pasta de backup reautorizada!'));
+            await updateProtectionUI();
+            return;
+          }
+        } catch (e) {}
+      }
+      openOptionsPage();
+    });
+  }
+
+  if (dom.btnDismissRestoreBanner) {
+    dom.btnDismissRestoreBanner.addEventListener('click', () => {
+      if (dom.restoreBanner) dom.restoreBanner.style.display = 'none';
+      try {
+        sessionStorage.setItem('mnb_banner_dismissed', '1');
+      } catch (e) {}
+    });
   }
 
   if (dom.btnRefreshContext) {

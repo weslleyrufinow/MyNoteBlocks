@@ -362,3 +362,177 @@ describe('MyNoteBlocks - Sincronização com Google Drive', () => {
     assert.equal(s2.hasOfficialManifestOAuth(), true);
   });
 });
+
+describe('MyNoteBlocks - Proteção de Backup & GitHub Device Flow', () => {
+  it('getBackupProtectionStatus deve retornar browser_only sem backup persistente e protected com pasta/nuvem', async () => {
+    setupChromeMock();
+    const service = new WebNotesService();
+    await service.init();
+
+    const s1 = service.getBackupProtectionStatus();
+    assert.equal(s1.isProtected, false);
+    assert.equal(s1.level, 'browser_only');
+
+    await service.saveConfig({ localBackupEnabled: true, localBackupFolderName: 'MyNoteBlocks' });
+    const s2 = service.getBackupProtectionStatus();
+    assert.equal(s2.isProtected, true);
+    assert.equal(s2.level, 'protected');
+    assert.ok(s2.providers.includes('local_folder'));
+  });
+
+  it('deve autenticar via GitHub Device Flow e restaurar Gist existente em instalação limpa', async () => {
+    setupChromeMock();
+    const service = new WebNotesService();
+    await service.init();
+
+    const restoredPayload = {
+      version: '1.0',
+      notes: [
+        { id: 'note_gh_1', type: 'domain', targetKey: 'domain:github.com', content: 'Nota do GitHub', updatedAt: Date.now() }
+      ]
+    };
+
+    let pollCount = 0;
+    global.fetch = async (url, opts = {}) => {
+      if (url === 'https://github.com/login/device/code') {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            device_code: 'dev_123',
+            user_code: 'ABCD-1234',
+            verification_uri: 'https://github.com/login/device',
+            interval: 0.01
+          })
+        };
+      }
+      if (url === 'https://github.com/login/oauth/access_token') {
+        pollCount++;
+        if (pollCount === 1) {
+          return { ok: true, status: 200, json: async () => ({ error: 'authorization_pending' }) };
+        }
+        return { ok: true, status: 200, json: async () => ({ access_token: 'gho_device_token' }) };
+      }
+      if (url === 'https://api.github.com/user') {
+        return { ok: true, status: 200, json: async () => ({ login: 'weslley' }) };
+      }
+      if (url.startsWith('https://api.github.com/gists?')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'gist_existente_1', files: { 'webnotes_sync_backup.json': {} } }]
+        };
+      }
+      if (url === 'https://api.github.com/gists/gist_existente_1' && (!opts.method || opts.method === 'GET')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            id: 'gist_existente_1',
+            files: { 'webnotes_sync_backup.json': { content: JSON.stringify(restoredPayload) } }
+          })
+        };
+      }
+      if (url === 'https://api.github.com/gists/gist_existente_1' && opts.method === 'PATCH') {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ id: 'gist_existente_1', html_url: 'https://gist.github.com/gist_existente_1' })
+        };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    };
+
+    const device = await service.requestGitHubDeviceCode('Ov23liTestClient');
+    assert.equal(device.user_code, 'ABCD-1234');
+
+    // Override setTimeout locally only for fast test polling via interval=0.01? Note: pollGitHubDeviceToken enforces Math.max(5, interval) -> let's test with a mocked setTimeout
+    const origSetTimeout = global.setTimeout;
+    global.setTimeout = (fn) => origSetTimeout(fn, 1);
+    try {
+      const res = await service.pollGitHubDeviceToken(device.device_code, 5, 'Ov23liTestClient');
+      assert.equal(res.success, true);
+      assert.equal(res.gistId, 'gist_existente_1');
+      assert.equal(res.username, 'weslley');
+      assert.equal(service.cache.get('note_gh_1').content, 'Nota do GitHub');
+      assert.equal(service.config.autoGistSync, true);
+    } finally {
+      global.setTimeout = origSetTimeout;
+    }
+  });
+
+  it('hasOfficialGitHubOAuth deve retornar true com o Client ID oficial configurado', () => {
+    setupChromeMock();
+    const service = new WebNotesService();
+    assert.equal(service.hasOfficialGitHubOAuth(), true);
+  });
+
+  it('deve tratar access_denied no Device Flow e limpar proteção ao chamar disconnectGitHub', async () => {
+    setupChromeMock();
+    const service = new WebNotesService();
+    await service.init();
+
+    global.fetch = async (url) => {
+      if (url === 'https://github.com/login/oauth/access_token') {
+        return { ok: true, status: 200, json: async () => ({ error: 'access_denied' }) };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    };
+
+    const origSetTimeout = global.setTimeout;
+    global.setTimeout = (fn) => origSetTimeout(fn, 1);
+    try {
+      await assert.rejects(
+        () => service.pollGitHubDeviceToken('dev_denied', 5),
+        /Autorização negada/
+      );
+    } finally {
+      global.setTimeout = origSetTimeout;
+    }
+
+    await service.saveConfig({ gistToken: 'gho_abc', autoGistSync: true, githubUsername: 'weslley' });
+    assert.equal(service.getBackupProtectionStatus().isProtected, true);
+
+    await service.disconnectGitHub();
+    assert.equal(service.config.gistToken, '');
+    assert.equal(service.config.autoGistSync, false);
+    assert.equal(service.getBackupProtectionStatus().isProtected, false);
+  });
+
+  it('deve restaurar notas e scratchpad do Google Drive em instalação limpa (sem googleDriveFileId)', async () => {
+    setupChromeMock({ manifestOAuthClientId: '123456-oficial.apps.googleusercontent.com' });
+    chrome.identity.getAuthToken = (_opts, cb) => cb('drive_token_reinstall');
+
+    const service = new WebNotesService();
+    await service.init();
+    assert.equal(service.cache.size, 0);
+
+    const backupPayload = {
+      app: 'MyNoteBlocks',
+      notes: [
+        { id: 'note_drv_1', type: 'domain', targetKey: 'domain:google.com', content: 'Restaurado do Drive', updatedAt: Date.now() }
+      ],
+      scratchpad: 'Rascunho restaurado',
+      scratchpadUpdatedAt: Date.now()
+    };
+
+    global.fetch = async (url, opts = {}) => {
+      if (url.includes('/drive/v3/files?') && (!opts.method || opts.method === 'GET')) {
+        return { ok: true, status: 200, json: async () => ({ files: [{ id: 'drive_backup_id_99' }] }) };
+      }
+      if (url.includes('/drive/v3/files/drive_backup_id_99?alt=media')) {
+        return { ok: true, status: 200, json: async () => backupPayload };
+      }
+      if (url.includes('/upload/drive/v3/files/drive_backup_id_99')) {
+        return { ok: true, status: 200, json: async () => ({ id: 'drive_backup_id_99' }) };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    };
+
+    const res = await service.syncWithGoogleDrive({ interactive: true });
+    assert.equal(res.success, true);
+    assert.equal(res.fileId, 'drive_backup_id_99');
+    assert.equal(service.cache.get('note_drv_1').content, 'Restaurado do Drive');
+    assert.equal(service.getScratchpad(), 'Rascunho restaurado');
+  });
+});

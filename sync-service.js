@@ -16,6 +16,8 @@ const SYNC_ITEM_MAX_BYTES = 7500; // Margem segura abaixo do limite de 8192 byte
 const SYNC_CHUNK_CHAR_SIZE = 5500; // Margem segura para UTF-8 e escaping JSON
 const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+const GITHUB_OAUTH_CLIENT_ID = 'Ov23liHbFLZkadCetROi';
+const GIST_BACKUP_FILENAME = 'webnotes_sync_backup.json';
 
 class WebNotesService {
   get isChromeStorageAvailable() {
@@ -35,6 +37,11 @@ class WebNotesService {
       gistId: '',
       autoGistSync: false,
       lastGistSyncTime: 0,
+      githubClientId: '',
+      githubUsername: '',
+      localBackupEnabled: false,
+      localBackupFolderName: '',
+      lastLocalBackupTime: 0,
       googleDriveClientId: '',
       googleDriveToken: '',
       googleDriveTokenExpiresAt: 0,
@@ -538,7 +545,51 @@ class WebNotesService {
           console.warn('Falha no auto sync Google Drive:', err.message);
         });
       }
+      if (this.config.localBackupEnabled && typeof LocalFolderBackup !== 'undefined') {
+        LocalFolderBackup.writeBackup(this.exportAsJSON(), { requestPermission: false })
+          .then((res) => {
+            if (res && res.ok) {
+              this.saveConfig({
+                lastLocalBackupTime: res.timestamp,
+                localBackupFolderName: res.folderName || this.config.localBackupFolderName
+              }).catch(() => {});
+            }
+          })
+          .catch(() => {});
+      }
     }, 1500);
+  }
+
+  getBackupProtectionStatus() {
+    const providers = [];
+    const cfg = this.config || {};
+
+    if (cfg.autoGoogleDriveSync && (cfg.googleDriveToken || cfg.googleDriveFileId)) {
+      providers.push('gdrive');
+    }
+    if (cfg.autoGistSync && cfg.gistToken) {
+      providers.push('github');
+    }
+    if (cfg.localBackupEnabled && cfg.localBackupFolderName) {
+      providers.push('local_folder');
+    }
+
+    const nativeStatus = (this.lastSyncStatus && this.lastSyncStatus.native) || { ok: true, quotaExceeded: false };
+    const isProtected = providers.length > 0;
+    let level = 'browser_only';
+    if (isProtected) {
+      level = 'protected';
+    } else if (!nativeStatus.ok) {
+      level = 'warning';
+    }
+
+    return {
+      isProtected,
+      level,
+      providers,
+      nativeOk: Boolean(nativeStatus.ok),
+      nativeQuotaExceeded: Boolean(nativeStatus.quotaExceeded)
+    };
   }
 
   // Salva nota no storage local e dispara sync
@@ -767,8 +818,31 @@ class WebNotesService {
       throw new Error('Token do GitHub não configurado.');
     }
 
-    const fileName = 'webnotes_sync_backup.json';
+    const fileName = GIST_BACKUP_FILENAME;
     let remoteData = null;
+
+    // Se ainda não temos gistId (ex: após reinstalação), busca Gist existente do MyNoteBlocks
+    if (!gistId) {
+      try {
+        const listRes = await fetch('https://api.github.com/gists?per_page=30', {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github.v3+json'
+          }
+        });
+        if (listRes.ok) {
+          const gists = await listRes.json();
+          const matched = Array.isArray(gists)
+            ? gists.find((g) => g && g.files && (g.files[fileName] || g.files['mynoteblocks_backup.json']))
+            : null;
+          if (matched) {
+            gistId = matched.id;
+          }
+        }
+      } catch (err) {
+        console.warn('Erro ao listar Gists existentes:', err);
+      }
+    }
 
     if (gistId) {
       try {
@@ -860,6 +934,135 @@ class WebNotesService {
       url: gistResult.html_url,
       totalNotes: this.cache.size
     };
+  }
+
+  hasOfficialGitHubOAuth() {
+    return Boolean(GITHUB_OAUTH_CLIENT_ID && !GITHUB_OAUTH_CLIENT_ID.includes('COLE_AQUI'));
+  }
+
+  _getGitHubClientId(clientIdOverride = null) {
+    return (
+      (clientIdOverride && String(clientIdOverride).trim()) ||
+      (this.config.githubClientId && String(this.config.githubClientId).trim()) ||
+      (this.hasOfficialGitHubOAuth() ? GITHUB_OAUTH_CLIENT_ID : '')
+    );
+  }
+
+  async requestGitHubDeviceCode(clientIdOverride = null) {
+    const clientId = this._getGitHubClientId(clientIdOverride);
+    if (!clientId) {
+      throw new Error('GitHub OAuth Client ID não configurado.');
+    }
+
+    const res = await fetch('https://github.com/login/device/code', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: `client_id=${encodeURIComponent(clientId)}&scope=gist`
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Erro ao iniciar login no GitHub (${res.status}): ${errText}`);
+    }
+
+    const data = await res.json();
+    if (data.error || !data.device_code || !data.user_code) {
+      throw new Error(data.error_description || data.error || 'Resposta inválida do GitHub Device Flow.');
+    }
+
+    return data;
+  }
+
+  async pollGitHubDeviceToken(deviceCode, intervalSec = 5, clientIdOverride = null, { signal = null, maxAttempts = 60 } = {}) {
+    const clientId = this._getGitHubClientId(clientIdOverride);
+    if (!clientId) {
+      throw new Error('GitHub OAuth Client ID não configurado.');
+    }
+
+    let waitMs = Math.max(5, Number(intervalSec) || 5) * 1000;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      if (signal && signal.aborted) {
+        throw new Error('Autorização do GitHub cancelada.');
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+
+      if (signal && signal.aborted) {
+        throw new Error('Autorização do GitHub cancelada.');
+      }
+
+      const res = await fetch('https://github.com/login/oauth/access_token', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body:
+          `client_id=${encodeURIComponent(clientId)}` +
+          `&device_code=${encodeURIComponent(deviceCode)}` +
+          '&grant_type=urn:ietf:params:oauth:grant-type:device_code'
+      });
+
+      if (!res.ok) {
+        throw new Error(`Erro ao verificar autorização do GitHub (${res.status}).`);
+      }
+
+      const data = await res.json();
+      if (data.access_token) {
+        let username = '';
+        try {
+          const userRes = await fetch('https://api.github.com/user', {
+            headers: {
+              Authorization: `Bearer ${data.access_token}`,
+              Accept: 'application/vnd.github.v3+json'
+            }
+          });
+          if (userRes.ok) {
+            const userJson = await userRes.json();
+            username = userJson.login || '';
+          }
+        } catch (e) {}
+
+        await this.saveConfig({
+          gistToken: data.access_token,
+          autoGistSync: true,
+          githubUsername: username
+        });
+        const syncRes = await this.syncWithGist(data.access_token);
+        return { ...syncRes, token: data.access_token, username };
+      }
+
+      if (data.error === 'authorization_pending') {
+        continue;
+      }
+      if (data.error === 'slow_down') {
+        waitMs += 5000;
+        continue;
+      }
+      if (data.error === 'expired_token') {
+        throw new Error('O código do GitHub expirou. Clique em Conectar novamente.');
+      }
+      if (data.error === 'access_denied') {
+        throw new Error('Autorização negada no GitHub.');
+      }
+      throw new Error(data.error_description || data.error || 'Falha na autenticação com GitHub.');
+    }
+
+    throw new Error('Tempo limite aguardando autorização no GitHub.');
+  }
+
+  async disconnectGitHub() {
+    await this.saveConfig({
+      gistToken: '',
+      autoGistSync: false,
+      githubUsername: ''
+    });
+    this.lastSyncStatus.gist = { ok: true, error: null, lastSyncTime: 0 };
+    this.notifyListeners('gist_disconnected', {});
   }
 
   // Mescla payload remoto (Google Drive ou Gist) com cache local e tombstones

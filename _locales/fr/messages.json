@@ -349,5 +349,92 @@
   },
   "btnWipeAll": {
     "message": "🗑️ Supprimer Toutes les Notes de ce Navigateur"
+  },
+  "syncBrowserOnly": {
+    "message": "Navigateur uniquement"
+  },
+  "syncProtected": {
+    "message": "Sauvegarde Protégée"
+  },
+  "syncReauthFolder": {
+    "message": "Réautoriser Dossier"
+  },
+  "syncStatusClickTitle": {
+    "message": "Cliquez pour configurer une sauvegarde permanente"
+  },
+  "restoreBannerText": {
+    "message": "Déjà utilisé MyNoteBlocks ? Restaurez vos notes ou activez la sauvegarde automatique."
+  },
+  "reauthBannerText": {
+    "message": "Cliquez pour réautoriser le dossier de sauvegarde automatique."
+  },
+  "btnRestoreBannerAction": {
+    "message": "Restaurer / Protéger"
+  },
+  "footerProtected": {
+    "message": "Sauvegarde Auto Active"
+  },
+  "footerBrowserOnly": {
+    "message": "Sync navigateur seul"
+  },
+  "toastFolderReauthorized": {
+    "message": "🔓 Dossier de sauvegarde réautorisé !"
+  },
+  "localBackupTitle": {
+    "message": "💾 Sauvegarde Automatique en Dossier Local"
+  },
+  "localBackupNotConfigured": {
+    "message": "Non configuré"
+  },
+  "localBackupActivePill": {
+    "message": "Actif"
+  },
+  "localBackupReauthPill": {
+    "message": "Réautoriser"
+  },
+  "localBackupUnsupported": {
+    "message": "Indisponible"
+  },
+  "localBackupNeverSaved": {
+    "message": "En attente de sauvegarde"
+  },
+  "localBackupDesc": {
+    "message": "Choisissez un dossier sur votre ordinateur (ex. Documents, OneDrive ou MEGA) pour enregistrer des copies automatiques silencieuses (mynoteblocks-latest.json + 7 derniers jours), résistant à toute désinstallation."
+  },
+  "btnPickLocalFolder": {
+    "message": "📂 Choisir un Dossier"
+  },
+  "btnReauthLocalFolder": {
+    "message": "🔓 Réautoriser Dossier"
+  },
+  "btnRunLocalBackup": {
+    "message": "💾 Sauvegarder Maintenant"
+  },
+  "btnRestoreLocalFolder": {
+    "message": "♻️ Restaurer depuis ce Dossier"
+  },
+  "btnDisableLocalFolder": {
+    "message": "Supprimer"
+  },
+  "githubDesc": {
+    "message": "Enregistrez et restaurez vos notes automatiquement dans un Gist privé sur votre compte GitHub."
+  },
+  "btnConnectGithub": {
+    "message": "🔑 Se connecter avec GitHub"
+  },
+  "githubDevicePrompt": {
+    "message": "Autorisez sur GitHub avec le code ci-dessous :"
+  },
+  "btnOpenGithubDevice": {
+    "message": "📋 Copier le Code & Ouvrir GitHub"
+  },
+  "btnCancel": {
+    "message": "Annuler"
+  },
+  "githubAdvancedSummary": {
+    "message": "Configuration avancée (OAuth Client ID ou Jeton Manuel)"
+  },
+  "githubClientIdLabel": {
+    "message": "GitHub OAuth App Client ID (Device Flow) :"
   }
 }

@@ -349,5 +349,92 @@
   },
   "btnWipeAll": {
     "message": "🗑️ Delete All Notes on This Browser"
+  },
+  "syncBrowserOnly": {
+    "message": "Browser only"
+  },
+  "syncProtected": {
+    "message": "Backup Protected"
+  },
+  "syncReauthFolder": {
+    "message": "Reauthorize Folder"
+  },
+  "syncStatusClickTitle": {
+    "message": "Click to configure permanent backup"
+  },
+  "restoreBannerText": {
+    "message": "Used MyNoteBlocks before? Restore your notes or enable automatic backup."
+  },
+  "reauthBannerText": {
+    "message": "Click to reauthorize your automatic backup folder."
+  },
+  "btnRestoreBannerAction": {
+    "message": "Restore / Protect"
+  },
+  "footerProtected": {
+    "message": "Auto Backup Active"
+  },
+  "footerBrowserOnly": {
+    "message": "Browser-only sync"
+  },
+  "toastFolderReauthorized": {
+    "message": "🔓 Backup folder reauthorized!"
+  },
+  "localBackupTitle": {
+    "message": "💾 Automatic Local Folder Backup"
+  },
+  "localBackupNotConfigured": {
+    "message": "Not configured"
+  },
+  "localBackupActivePill": {
+    "message": "Active"
+  },
+  "localBackupReauthPill": {
+    "message": "Reauthorize"
+  },
+  "localBackupUnsupported": {
+    "message": "Unavailable"
+  },
+  "localBackupNeverSaved": {
+    "message": "Waiting for first save"
+  },
+  "localBackupDesc": {
+    "message": "Choose a folder on your computer (e.g. Documents, OneDrive, or MEGA) to silently save automatic backups (mynoteblocks-latest.json + last 7 days), surviving any uninstall."
+  },
+  "btnPickLocalFolder": {
+    "message": "📂 Choose Backup Folder"
+  },
+  "btnReauthLocalFolder": {
+    "message": "🔓 Reauthorize Folder"
+  },
+  "btnRunLocalBackup": {
+    "message": "💾 Save Backup Now"
+  },
+  "btnRestoreLocalFolder": {
+    "message": "♻️ Restore from Folder"
+  },
+  "btnDisableLocalFolder": {
+    "message": "Remove"
+  },
+  "githubDesc": {
+    "message": "Automatically save and restore your notes in a private Gist on your GitHub account."
+  },
+  "btnConnectGithub": {
+    "message": "🔑 Connect with GitHub"
+  },
+  "githubDevicePrompt": {
+    "message": "Authorize on GitHub using the code below:"
+  },
+  "btnOpenGithubDevice": {
+    "message": "📋 Copy Code & Open GitHub"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "githubAdvancedSummary": {
+    "message": "Advanced setup (OAuth Client ID or Manual Token)"
+  },
+  "githubClientIdLabel": {
+    "message": "GitHub OAuth App Client ID (Device Flow):"
   }
 }

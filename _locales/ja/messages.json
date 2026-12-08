@@ -349,5 +349,92 @@
   },
   "btnWipeAll": {
     "message": "🗑️ このブラウザのすべてのメモを削除"
+  },
+  "syncBrowserOnly": {
+    "message": "ブラウザのみ"
+  },
+  "syncProtected": {
+    "message": "バックアップ保護済み"
+  },
+  "syncReauthFolder": {
+    "message": "フォルダを再許可"
+  },
+  "syncStatusClickTitle": {
+    "message": "クリックして永続バックアップを設定"
+  },
+  "restoreBannerText": {
+    "message": "以前MyNoteBlocksを利用していましたか？ノートを復元するか自動バックアップを有効にしましょう。"
+  },
+  "reauthBannerText": {
+    "message": "クリックして自動バックアップフォルダを再許可してください。"
+  },
+  "btnRestoreBannerAction": {
+    "message": "復元 / 保護する"
+  },
+  "footerProtected": {
+    "message": "自動バックアップ有効"
+  },
+  "footerBrowserOnly": {
+    "message": "ブラウザ同期のみ"
+  },
+  "toastFolderReauthorized": {
+    "message": "🔓 バックアップフォルダを再許可しました！"
+  },
+  "localBackupTitle": {
+    "message": "💾 ローカルフォルダ自動バックアップ"
+  },
+  "localBackupNotConfigured": {
+    "message": "未設定"
+  },
+  "localBackupActivePill": {
+    "message": "有効"
+  },
+  "localBackupReauthPill": {
+    "message": "再許可"
+  },
+  "localBackupUnsupported": {
+    "message": "利用不可"
+  },
+  "localBackupNeverSaved": {
+    "message": "初回保存待ち"
+  },
+  "localBackupDesc": {
+    "message": "PC上のフォルダ（ドキュメント、OneDrive、MEGAなど）を選択すると、アンインストール後も残る自動バックアップ（mynoteblocks-latest.json + 過去7日分）を静かに保存します。"
+  },
+  "btnPickLocalFolder": {
+    "message": "📂 バックアップフォルダを選択"
+  },
+  "btnReauthLocalFolder": {
+    "message": "🔓 フォルダを再許可"
+  },
+  "btnRunLocalBackup": {
+    "message": "💾 今すぐ保存"
+  },
+  "btnRestoreLocalFolder": {
+    "message": "♻️ フォルダから復元"
+  },
+  "btnDisableLocalFolder": {
+    "message": "削除"
+  },
+  "githubDesc": {
+    "message": "GitHubアカウントのプライベートGistにノートを自動保存・復元します。"
+  },
+  "btnConnectGithub": {
+    "message": "🔑 GitHubと連携"
+  },
+  "githubDevicePrompt": {
+    "message": "以下のコードを使ってGitHubで承認してください:"
+  },
+  "btnOpenGithubDevice": {
+    "message": "📋 コードをコピーしてGitHubを開く"
+  },
+  "btnCancel": {
+    "message": "キャンセル"
+  },
+  "githubAdvancedSummary": {
+    "message": "詳細設定（OAuth Client ID または手動トークン）"
+  },
+  "githubClientIdLabel": {
+    "message": "GitHub OAuth App Client ID (Device Flow):"
   }
 }

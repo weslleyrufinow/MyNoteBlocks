@@ -349,5 +349,92 @@
   },
   "btnWipeAll": {
     "message": "🗑️ Apagar Todas as Anotações Deste Navegador"
+  },
+  "syncBrowserOnly": {
+    "message": "Apenas no navegador"
+  },
+  "syncProtected": {
+    "message": "Backup Protegido"
+  },
+  "syncReauthFolder": {
+    "message": "Reautorizar Pasta"
+  },
+  "syncStatusClickTitle": {
+    "message": "Clique para configurar backup permanente"
+  },
+  "restoreBannerText": {
+    "message": "Já usava o MyNoteBlocks? Restaure suas notas ou ative o backup automático."
+  },
+  "reauthBannerText": {
+    "message": "Clique para reautorizar a pasta de backup automático."
+  },
+  "btnRestoreBannerAction": {
+    "message": "Restaurar / Proteger"
+  },
+  "footerProtected": {
+    "message": "Backup Automático Ativo"
+  },
+  "footerBrowserOnly": {
+    "message": "Sync apenas navegador"
+  },
+  "toastFolderReauthorized": {
+    "message": "🔓 Pasta de backup reautorizada!"
+  },
+  "localBackupTitle": {
+    "message": "💾 Backup Automático em Pasta Local"
+  },
+  "localBackupNotConfigured": {
+    "message": "Não configurado"
+  },
+  "localBackupActivePill": {
+    "message": "Ativo"
+  },
+  "localBackupReauthPill": {
+    "message": "Reautorizar"
+  },
+  "localBackupUnsupported": {
+    "message": "Indisponível"
+  },
+  "localBackupNeverSaved": {
+    "message": "Aguardando primeira gravação"
+  },
+  "localBackupDesc": {
+    "message": "Escolha uma pasta no seu computador (ex.: Documentos, OneDrive ou MEGA) para salvar cópias automáticas silenciosas (mynoteblocks-latest.json + últimos 7 dias), sobrevivendo a qualquer desinstalação."
+  },
+  "btnPickLocalFolder": {
+    "message": "📂 Escolher Pasta de Backup"
+  },
+  "btnReauthLocalFolder": {
+    "message": "🔓 Reautorizar Pasta"
+  },
+  "btnRunLocalBackup": {
+    "message": "💾 Salvar Backup Agora"
+  },
+  "btnRestoreLocalFolder": {
+    "message": "♻️ Restaurar desta Pasta"
+  },
+  "btnDisableLocalFolder": {
+    "message": "Remover"
+  },
+  "githubDesc": {
+    "message": "Salve e restaure suas anotações automaticamente em um Gist privado na sua conta do GitHub."
+  },
+  "btnConnectGithub": {
+    "message": "🔑 Conectar com GitHub"
+  },
+  "githubDevicePrompt": {
+    "message": "Autorize no GitHub usando o código abaixo:"
+  },
+  "btnOpenGithubDevice": {
+    "message": "📋 Copiar Código e Abrir GitHub"
+  },
+  "btnCancel": {
+    "message": "Cancelar"
+  },
+  "githubAdvancedSummary": {
+    "message": "Configuração avançada (OAuth Client ID ou Token Manual)"
+  },
+  "githubClientIdLabel": {
+    "message": "GitHub OAuth App Client ID (Device Flow):"
   }
 }

@@ -349,5 +349,92 @@
   },
   "btnWipeAll": {
     "message": "🗑️ Alle Notizen in diesem Browser löschen"
+  },
+  "syncBrowserOnly": {
+    "message": "Nur Browser"
+  },
+  "syncProtected": {
+    "message": "Backup Geschützt"
+  },
+  "syncReauthFolder": {
+    "message": "Ordner neu autorisieren"
+  },
+  "syncStatusClickTitle": {
+    "message": "Klicken für dauerhaftes Backup"
+  },
+  "restoreBannerText": {
+    "message": "MyNoteBlocks schon genutzt? Notizen wiederherstellen oder Auto-Backup aktivieren."
+  },
+  "reauthBannerText": {
+    "message": "Klicken, um den lokalen Backup-Ordner erneut zu autorisieren."
+  },
+  "btnRestoreBannerAction": {
+    "message": "Wiederherstellen / Schützen"
+  },
+  "footerProtected": {
+    "message": "Auto-Backup Aktiv"
+  },
+  "footerBrowserOnly": {
+    "message": "Nur Browser-Sync"
+  },
+  "toastFolderReauthorized": {
+    "message": "🔓 Backup-Ordner neu autorisiert!"
+  },
+  "localBackupTitle": {
+    "message": "💾 Automatisches Lokales Ordner-Backup"
+  },
+  "localBackupNotConfigured": {
+    "message": "Nicht konfiguriert"
+  },
+  "localBackupActivePill": {
+    "message": "Aktiv"
+  },
+  "localBackupReauthPill": {
+    "message": "Neu autorisieren"
+  },
+  "localBackupUnsupported": {
+    "message": "Nicht verfügbar"
+  },
+  "localBackupNeverSaved": {
+    "message": "Wartet auf erste Sicherung"
+  },
+  "localBackupDesc": {
+    "message": "Wählen Sie einen Ordner auf Ihrem PC (z. B. Dokumente, OneDrive oder MEGA) für stille automatische Backups (mynoteblocks-latest.json + letzte 7 Tage), die jede Deinstallation überstehen."
+  },
+  "btnPickLocalFolder": {
+    "message": "📂 Backup-Ordner wählen"
+  },
+  "btnReauthLocalFolder": {
+    "message": "🔓 Ordner neu autorisieren"
+  },
+  "btnRunLocalBackup": {
+    "message": "💾 Jetzt Sichern"
+  },
+  "btnRestoreLocalFolder": {
+    "message": "♻️ Aus Ordner wiederherstellen"
+  },
+  "btnDisableLocalFolder": {
+    "message": "Entfernen"
+  },
+  "githubDesc": {
+    "message": "Sichern und wiederherstellen Sie Ihre Notizen automatisch in einem privaten GitHub-Gist."
+  },
+  "btnConnectGithub": {
+    "message": "🔑 Mit GitHub verbinden"
+  },
+  "githubDevicePrompt": {
+    "message": "Autorisieren Sie auf GitHub mit dem folgenden Code:"
+  },
+  "btnOpenGithubDevice": {
+    "message": "📋 Code kopieren & GitHub öffnen"
+  },
+  "btnCancel": {
+    "message": "Abbrechen"
+  },
+  "githubAdvancedSummary": {
+    "message": "Erweiterte Einrichtung (OAuth Client ID oder Manuelles Token)"
+  },
+  "githubClientIdLabel": {
+    "message": "GitHub OAuth App Client ID (Device Flow):"
   }
 }

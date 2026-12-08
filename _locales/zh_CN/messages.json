@@ -349,5 +349,92 @@
   },
   "btnWipeAll": {
     "message": "🗑️ 删除此浏览器中的所有笔记"
+  },
+  "syncBrowserOnly": {
+    "message": "仅浏览器同步"
+  },
+  "syncProtected": {
+    "message": "备份已受保护"
+  },
+  "syncReauthFolder": {
+    "message": "重新授权文件夹"
+  },
+  "syncStatusClickTitle": {
+    "message": "点击配置永久备份"
+  },
+  "restoreBannerText": {
+    "message": "之前用过 MyNoteBlocks？恢复笔记或开启自动备份。"
+  },
+  "reauthBannerText": {
+    "message": "点击重新授权自动备份文件夹。"
+  },
+  "btnRestoreBannerAction": {
+    "message": "恢复 / 保护"
+  },
+  "footerProtected": {
+    "message": "自动备份已开启"
+  },
+  "footerBrowserOnly": {
+    "message": "仅浏览器同步"
+  },
+  "toastFolderReauthorized": {
+    "message": "🔓 备份文件夹已重新授权！"
+  },
+  "localBackupTitle": {
+    "message": "💾 本地文件夹自动备份"
+  },
+  "localBackupNotConfigured": {
+    "message": "未配置"
+  },
+  "localBackupActivePill": {
+    "message": "已开启"
+  },
+  "localBackupReauthPill": {
+    "message": "重新授权"
+  },
+  "localBackupUnsupported": {
+    "message": "不可用"
+  },
+  "localBackupNeverSaved": {
+    "message": "等待首次保存"
+  },
+  "localBackupDesc": {
+    "message": "选择电脑上的文件夹（如文档、OneDrive 或 MEGA），静默保存自动备份（mynoteblocks-latest.json + 最近7天），卸载扩展也不会丢失。"
+  },
+  "btnPickLocalFolder": {
+    "message": "📂 选择备份文件夹"
+  },
+  "btnReauthLocalFolder": {
+    "message": "🔓 重新授权文件夹"
+  },
+  "btnRunLocalBackup": {
+    "message": "💾 立即备份"
+  },
+  "btnRestoreLocalFolder": {
+    "message": "♻️ 从文件夹恢复"
+  },
+  "btnDisableLocalFolder": {
+    "message": "移除"
+  },
+  "githubDesc": {
+    "message": "将您的笔记自动保存并恢复到您 GitHub 账号下的私有 Gist。"
+  },
+  "btnConnectGithub": {
+    "message": "🔑 连接 GitHub"
+  },
+  "githubDevicePrompt": {
+    "message": "请使用下方代码在 GitHub 上授权："
+  },
+  "btnOpenGithubDevice": {
+    "message": "📋 复制代码并打开 GitHub"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "githubAdvancedSummary": {
+    "message": "高级设置（OAuth Client ID 或手动 Token）"
+  },
+  "githubClientIdLabel": {
+    "message": "GitHub OAuth App Client ID (Device Flow):"
   }
 }

@@ -11,7 +11,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "[2/4] Validando sintaxe JS e manifest.json..." -ForegroundColor Cyan
-@("sync-service.js", "background.js", "options.js", "popup.js", "i18n.js") | ForEach-Object {
+@("sync-service.js", "local-backup.js", "background.js", "options.js", "popup.js", "i18n.js") | ForEach-Object {
   node --check $_
   if ($LASTEXITCODE -ne 0) { throw "Erro de sintaxe em $_" }
 }
@@ -40,6 +40,7 @@ $runtimeFiles = @(
   "manifest.json",
   "background.js",
   "sync-service.js",
+  "local-backup.js",
   "i18n.js",
   "popup.html",
   "popup.js",
